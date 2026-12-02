@@ -86,9 +86,8 @@ export default function FundingTemplateTable({ rows }) {
               <tr key={row.id} id={`template-${row.id}`} role="row">
                 <th className="funding-template-summary" scope="row" role="rowheader" aria-labelledby={`template-title-${row.id}`}>
                   <span className="funding-template-title" id={`template-title-${row.id}`}>{row.title}</span>
-                  <p>{row.description}</p>
                   <p className="funding-template-audience">{row.audience}</p>
-                  <Link href={row.helpHref} aria-label={`Get help with ${row.title}`}>Get help with this template</Link>
+                  <p>{row.description}</p>
                 </th>
                 <td className="funding-template-action-cell" role="cell">
                   <div className="funding-template-actions">
@@ -121,6 +120,13 @@ export default function FundingTemplateTable({ rows }) {
                         </a>
                       );
                     })}
+                    <Link
+                      className="funding-file-action funding-format-action"
+                      href={row.helpHref}
+                      aria-label={`Help? ${row.title}`}
+                    >
+                      Help?
+                    </Link>
                   </div>
                 </td>
               </tr>

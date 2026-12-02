@@ -71,7 +71,7 @@ export default function FundingLibrary({ compact = false }) {
             <section className="funding-format-guide" aria-labelledby="funding-formats-title">
               <h3 id="funding-formats-title">Template formats</h3>
               <dl>
-                <div><dt>Preview</dt><dd>See and fill out the worksheet online, then download your answers or print and save a PDF.</dd></div>
+                <div><dt>Preview</dt><dd>View and fill out the worksheet online, then download or print it.</dd></div>
                 <div><dt>DOCX</dt><dd>Type your answers in Word or a compatible editor.</dd></div>
                 <div><dt>PDF</dt><dd>Print the worksheet or annotate it in a PDF editor.</dd></div>
                 <div><dt>XLSX</dt><dd>Organize answers in a spreadsheet and calculate totals where labeled.</dd></div>
