@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contactHref, primaryCta, trackRecordStats } from "@/lib/siteContent";
+import { primaryCta, proposalHref, trackRecordStats } from "@/lib/siteContent";
 
-export function CTAButton({ href = contactHref, children = primaryCta, variant = "primary" }) {
+export function CTAButton({ href = proposalHref, children = primaryCta, variant = "primary" }) {
   const classes =
     variant === "secondary"
       ? "border border-[#c7a76c] text-[#f8f4ea] hover:bg-[#f8f4ea] hover:text-[#18352d]"
@@ -38,7 +38,7 @@ export function PageHero({
   eyebrow,
   title,
   description,
-  primaryHref = contactHref,
+  primaryHref = proposalHref,
   primaryText = primaryCta,
   secondaryHref,
   secondaryText,
@@ -99,7 +99,7 @@ export function ProofHero() {
               Amerind Nation turns public funding opportunities into structured, buildable infrastructure projects for rural, Tribal, nonprofit, and public-benefit owners.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <CTAButton href="/contact" />
+              <CTAButton />
               <CTAButton href="/portfolio" variant="secondary">
                 View Track Record
               </CTAButton>

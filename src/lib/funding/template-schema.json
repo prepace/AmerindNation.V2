@@ -1,0 +1,1757 @@
+{
+  "version": "1.0.0",
+  "revised": "2026-12-02",
+  "templates": [
+    {
+      "id": "01",
+      "title": "Planning & Funding Brief",
+      "filename": "01_Planning_and_Funding_Brief",
+      "description": "Describe the project, the funding needed, the repayment plan, and the questions still open.",
+      "audience": "Owners and project sponsors preparing for a financing conversation.",
+      "instructions": [
+        "Use what you know today. An idea, draft budget, or partial plan is enough to begin.",
+        "Label figures as estimates until supported. Date them and cite the records or assumptions behind them.",
+        "Use this brief to plan and discuss financing. A lender can request a separate application or supporting material.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "project_overview",
+          "title": "Project overview",
+          "description": "Identify the organization and what the project is intended to accomplish.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "project_name",
+              "label": "Business or project name",
+              "type": "text",
+              "help": "Use the name the project team uses today."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "prepared_by",
+              "label": "Prepared by",
+              "type": "text",
+              "help": "Name or role of the person preparing this brief."
+            },
+            {
+              "id": "borrower",
+              "label": "Expected borrower",
+              "type": "text",
+              "help": "Identify the legal entity expected to borrow, if known."
+            },
+            {
+              "id": "stage",
+              "label": "Current stage",
+              "type": "select",
+              "help": "Choose the closest fit.",
+              "options": [
+                "Idea",
+                "Plan in development",
+                "Operating",
+                "Expansion",
+                "Acquisition",
+                "Refinancing",
+                "Other",
+                "Unsure"
+              ]
+            },
+            {
+              "id": "location",
+              "label": "Project location",
+              "type": "text",
+              "help": "City or region, site status, and planned service area if relevant."
+            },
+            {
+              "id": "project_summary",
+              "label": "What will this project do?",
+              "type": "textarea",
+              "help": "Describe the project in a few sentences. Include who it serves and the outcome you want."
+            }
+          ]
+        },
+        {
+          "id": "financing",
+          "title": "Financing needed",
+          "description": "Summarize amounts, timing, and proposed financing. Use the Sources & Uses worksheet for detail.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "currency",
+              "label": "Reporting currency",
+              "type": "text",
+              "help": "Use one three-letter currency code, such as USD, consistently. Label any conversions and record their basis."
+            },
+            {
+              "id": "estimated_cost",
+              "label": "Estimated total cost",
+              "type": "currency",
+              "help": "Include known costs and identify any costs that are still being developed.",
+              "unit": "Reporting currency"
+            },
+            {
+              "id": "requested_funding",
+              "label": "Requested financing",
+              "type": "currency",
+              "help": "Estimated amount needed from a lender. It remains a request until confirmed.",
+              "unit": "Reporting currency"
+            },
+            {
+              "id": "use_summary",
+              "label": "Main uses of funds",
+              "type": "textarea",
+              "help": "Summarize the largest cost categories and what the financing pays for."
+            },
+            {
+              "id": "funding_sources",
+              "label": "Other funds and their status",
+              "type": "textarea",
+              "help": "List borrower equity, grants, reserves, or other funds. Distinguish proposed, requested, conditional, committed, and received amounts."
+            },
+            {
+              "id": "funding_timing",
+              "label": "Target funding date",
+              "type": "date",
+              "help": "Use a date when known. Describe open timing or approvals in the notes."
+            }
+          ]
+        },
+        {
+          "id": "milestones",
+          "title": "Milestones",
+          "description": "Add key decision, financing, and delivery dates as they become known.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "milestone",
+              "label": "Milestone",
+              "type": "text",
+              "help": "Describe the event or decision."
+            },
+            {
+              "id": "target_date",
+              "label": "Target date",
+              "type": "date",
+              "help": "Use a tentative date if known."
+            },
+            {
+              "id": "milestone_owner",
+              "label": "Responsible role",
+              "type": "text",
+              "help": "Name the person or role responsible for the milestone."
+            },
+            {
+              "id": "dependency",
+              "label": "Dependency or status",
+              "type": "textarea",
+              "help": "Identify the approval, agreement, estimate, or other item still needed."
+            }
+          ],
+          "defaultRows": 3
+        },
+        {
+          "id": "repayment",
+          "title": "Repayment and planning gaps",
+          "description": "Explain how repayment would work, and what could change it.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "repayment_source",
+              "label": "Expected source of repayment",
+              "type": "textarea",
+              "help": "Describe the source of cash and when it is expected to be available."
+            },
+            {
+              "id": "repayment_assumptions",
+              "label": "Repayment or exit assumptions",
+              "type": "textarea",
+              "help": "Identify facts and assumptions. For refinance or sale proceeds, record the status and supporting evidence."
+            },
+            {
+              "id": "repayment_risks",
+              "label": "Risks and alternatives",
+              "type": "textarea",
+              "help": "Describe how delays, costs, or lower revenue would affect repayment and what alternatives are available."
+            },
+            {
+              "id": "security",
+              "label": "Possible collateral or recourse questions",
+              "type": "textarea",
+              "help": "List items to discuss. A listing does not create a pledge or guarantee."
+            },
+            {
+              "id": "planning_gaps",
+              "label": "Open questions and next steps",
+              "type": "textarea",
+              "help": "List unresolved issues, who will address them, and what evidence is expected."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Business & Ownership Profile",
+      "filename": "02_Business_and_Ownership_Profile",
+      "description": "Summarize the entity, ownership, key relationships, decision authority, and signers.",
+      "audience": "Business owners and project teams clarifying which organization will borrow.",
+      "instructions": [
+        "Identify the actual legal borrower and the entity undertaking the project if they differ.",
+        "Use approved entity records as sources. Entity structure, approval and signer requirements vary by transaction.",
+        "Leave government identification and tax numbers out of this worksheet.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "entity",
+          "title": "Entity profile",
+          "description": "Summarize how the organization is structured and operates.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "entity_name",
+              "label": "Legal entity name",
+              "type": "text",
+              "help": "Use the name shown in its governing or registration documents."
+            },
+            {
+              "id": "trade_name",
+              "label": "Trading name",
+              "type": "text",
+              "help": "Add a public or operating name if different."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "jurisdiction",
+              "label": "Organizing jurisdiction",
+              "type": "text",
+              "help": "Identify the government or jurisdiction under which the entity is organized."
+            },
+            {
+              "id": "entity_type",
+              "label": "Entity or governance type",
+              "type": "text",
+              "help": "Describe the actual structure, such as a corporation, nonprofit, public body, or tribally chartered enterprise."
+            },
+            {
+              "id": "formed_on",
+              "label": "Formation date",
+              "type": "date",
+              "help": "Enter the date on the organizing record if available."
+            },
+            {
+              "id": "field_of_activity",
+              "label": "Principal activities and operating location",
+              "type": "textarea",
+              "help": "Describe main products, services, or mission and operating locations."
+            },
+            {
+              "id": "entity_sources",
+              "label": "Source records and questions",
+              "type": "textarea",
+              "help": "Record relevant governing documents, dates, and questions still open."
+            }
+          ]
+        },
+        {
+          "id": "ownership",
+          "title": "Ownership or governing participants",
+          "description": "Provide the relevant owners, members, or governing bodies. For an entity without ownership percentages, record the applicable governing relationship.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "participant",
+              "label": "Participant or governing body",
+              "type": "text",
+              "help": "Record the person or entity when relevant."
+            },
+            {
+              "id": "interest",
+              "label": "Ownership or voting interest (%)",
+              "type": "percent",
+              "help": "Enter only a known and applicable percentage.",
+              "unit": "Percentage points"
+            },
+            {
+              "id": "role_or_class",
+              "label": "Role or interest class",
+              "type": "text",
+              "help": "Describe direct or indirect ownership, voting class, or governance role."
+            },
+            {
+              "id": "interest_as_of",
+              "label": "Interest as of",
+              "type": "date",
+              "help": "Record the date the information applies to."
+            },
+            {
+              "id": "interest_source",
+              "label": "Source and unresolved items",
+              "type": "textarea",
+              "help": "Record the governing record and what needs confirmation."
+            }
+          ],
+          "defaultRows": 3
+        },
+        {
+          "id": "affiliates",
+          "title": "Related entities and responsibilities",
+          "description": "List related organizations relevant to the proposed financing.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "affiliate",
+              "label": "Related organization",
+              "type": "text",
+              "help": "Identify a parent, subsidiary, affiliate, or partner when relevant."
+            },
+            {
+              "id": "relationship",
+              "label": "Relationship",
+              "type": "text",
+              "help": "Describe ownership, control, agreement, or shared operations."
+            },
+            {
+              "id": "affiliate_role",
+              "label": "Project or financing role",
+              "type": "textarea",
+              "help": "Explain how the entity is involved and note any separate approvals."
+            }
+          ],
+          "defaultRows": 2
+        },
+        {
+          "id": "approvals",
+          "title": "Management, approvals, and signers",
+          "description": "Confirm roles and approvals against the governing records and the lender’s request.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "management",
+              "label": "Key managers and responsibilities",
+              "type": "textarea",
+              "help": "List roles responsible for operations, finance, and the project."
+            },
+            {
+              "id": "approving_body",
+              "label": "Decision authority",
+              "type": "textarea",
+              "help": "Record which body or person can approve borrowing and what remains to be approved."
+            },
+            {
+              "id": "signers",
+              "label": "Proposed authorized signers",
+              "type": "textarea",
+              "help": "Record name or role, authority basis, approval status, and governing document reference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Management Background",
+      "filename": "03_Management_Background",
+      "description": "Record the team’s responsibilities, relevant experience, project history, and supporting records.",
+      "audience": "Managers and sponsors documenting their ability to deliver and operate the project.",
+      "instructions": [
+        "Use the sections that apply to the project. Focus on relevant experience and identifiable responsibilities.",
+        "Use supporting evidence where available, with dates and each person’s actual role.",
+        "Obtain permission before sharing a resume or contact information.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "management_context",
+          "title": "Management overview",
+          "description": "Describe who develops, carries out, and manages the project.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "management_project",
+              "label": "Business or project name",
+              "type": "text",
+              "help": "Use the same name as in the Planning & Funding Brief."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "delivery_structure",
+              "label": "Responsibilities and reporting",
+              "type": "textarea",
+              "help": "Summarize who oversees the project, finances, and ongoing operations."
+            }
+          ]
+        },
+        {
+          "id": "team_members",
+          "title": "People and roles",
+          "description": "Add an entry for each key team member or unfilled role.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "member_name",
+              "label": "Name or role to fill",
+              "type": "text",
+              "help": "Use the individual’s name or an open role."
+            },
+            {
+              "id": "member_responsibilities",
+              "label": "Project responsibilities",
+              "type": "textarea",
+              "help": "Describe decision authority and expected time commitment."
+            },
+            {
+              "id": "member_experience",
+              "label": "Relevant experience",
+              "type": "textarea",
+              "help": "Summarize sector, management, operating, or financial experience, with dates where known."
+            },
+            {
+              "id": "member_qualifications",
+              "label": "Qualifications and supporting records",
+              "type": "textarea",
+              "help": "Identify relevant licenses, certifications, training, or a resume, along with dates or source references."
+            }
+          ],
+          "defaultRows": 3
+        },
+        {
+          "id": "past_projects",
+          "title": "Relevant project history",
+          "description": "Include projects most closely related to the current work and cite details that can be confirmed.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "past_project",
+              "label": "Project or assignment",
+              "type": "text",
+              "help": "Use a project name or a description that can be shared."
+            },
+            {
+              "id": "past_period",
+              "label": "Period",
+              "type": "text",
+              "help": "Use start and end years or a reporting period."
+            },
+            {
+              "id": "past_role",
+              "label": "Person and role",
+              "type": "text",
+              "help": "Explain who did what."
+            },
+            {
+              "id": "past_outcome",
+              "label": "Outcome and evidence",
+              "type": "textarea",
+              "help": "Summarize the measurable result, evidence, and any limits on verification."
+            }
+          ],
+          "defaultRows": 3
+        },
+        {
+          "id": "capacity_gaps",
+          "title": "Capacity and follow-up",
+          "description": "Identify what the team will add or confirm.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "management_gaps",
+              "label": "Open roles and planned support",
+              "type": "textarea",
+              "help": "Identify open roles, specialist support, or contracts needed."
+            },
+            {
+              "id": "management_followup",
+              "label": "Records or questions still open",
+              "type": "textarea",
+              "help": "List the next action, owner, and target date."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Sources & Uses",
+      "filename": "04_Sources_and_Uses",
+      "description": "Compare project costs with confirmed financing and see what still needs funding.",
+      "audience": "Owners and project sponsors building a capital budget and funding plan.",
+      "instructions": [
+        "Use the same reporting currency and budget basis throughout. Date estimates and identify assumptions or quotes.",
+        "Record each share of funding once. If only part of a source is received, use separate entries for the received and remaining committed amounts.",
+        "Enter zero only where a value is confirmed to be zero. Leave unknown amounts blank and explain them in the notes.",
+        "Use XLSX for automatic totals. Other formats provide the calculation definitions for completing totals manually.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "budget_context",
+          "title": "Budget context",
+          "description": "Identify the budget version, scope, currency, and timing.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "budget_project",
+              "label": "Business or project name",
+              "type": "text",
+              "help": "Match the name on the funding brief."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "currency",
+              "label": "Reporting currency",
+              "type": "text",
+              "help": "Use one three-letter currency code, such as USD, consistently. Label any conversions and record their basis."
+            },
+            {
+              "id": "budget_period",
+              "label": "Budget period and scope",
+              "type": "textarea",
+              "help": "Describe what time and work the project budget covers."
+            }
+          ]
+        },
+        {
+          "id": "uses",
+          "title": "Uses of funds",
+          "description": "List every known or planned cost, including reserves and contingency where relevant.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "use_item",
+              "label": "Cost item",
+              "type": "text",
+              "help": "Describe the cost or reserve."
+            },
+            {
+              "id": "use_category",
+              "label": "Cost category",
+              "type": "text",
+              "help": "Group related costs if useful."
+            },
+            {
+              "id": "use_amount",
+              "label": "Budgeted amount",
+              "type": "currency",
+              "help": "Enter the cost from the current quote or estimate. Add the basis and date.",
+              "unit": "Reporting currency",
+              "required": true
+            },
+            {
+              "id": "use_status",
+              "label": "Basis",
+              "type": "select",
+              "help": "Distinguish an estimate from a supported or confirmed amount.",
+              "options": [
+                "Supplied",
+                "Estimated",
+                "Projected",
+                "Confirmed",
+                "Missing",
+                "Not applicable"
+              ]
+            },
+            {
+              "id": "use_record",
+              "label": "Source or assumption",
+              "type": "textarea",
+              "help": "Cite the quote, estimate, contract, or planning assumption and its date."
+            }
+          ],
+          "defaultRows": 5
+        },
+        {
+          "id": "funding_sources",
+          "title": "Sources of funds",
+          "description": "Show equity, borrowing, grant funding, reserves, and other resources with their actual status.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "source_name",
+              "label": "Funding source",
+              "type": "text",
+              "help": "Describe the type of funds or identify the funding source if appropriate."
+            },
+            {
+              "id": "source_amount",
+              "label": "Source amount",
+              "type": "currency",
+              "help": "Enter the amount corresponding to the selected status. Use separate rows for amounts at different statuses.",
+              "unit": "Reporting currency",
+              "required": true
+            },
+            {
+              "id": "source_status",
+              "label": "Source status",
+              "type": "select",
+              "help": "Proposed is an idea. Requested is awaiting a decision. Conditional has outstanding conditions. Committed has documented availability for this use. Received is already available. Unknown needs confirmation.",
+              "options": [
+                "Proposed",
+                "Requested",
+                "Conditional",
+                "Committed",
+                "Received",
+                "Unknown"
+              ],
+              "required": true
+            },
+            {
+              "id": "source_date",
+              "label": "Expected or actual availability date",
+              "type": "date",
+              "help": "Use the actual receipt date or the current expected date."
+            },
+            {
+              "id": "source_record",
+              "label": "Evidence, conditions, or notes",
+              "type": "textarea",
+              "help": "Identify the commitment or other evidence and remaining conditions."
+            }
+          ],
+          "defaultRows": 5
+        },
+        {
+          "id": "budget_gaps",
+          "title": "Reconciliation notes",
+          "description": "Write down the gaps and dates that need attention.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "reconciliation",
+              "label": "Missing costs, financing gaps, or timing issues",
+              "type": "textarea",
+              "help": "Explain unknown amounts, pending commitments, timing mismatches, and the next action."
+            }
+          ]
+        }
+      ],
+      "calculations": [
+        {
+          "id": "total_uses",
+          "label": "Total uses",
+          "definition": "Add the budgeted amounts. Mark the result incomplete when an identified use has an unknown amount."
+        },
+        {
+          "id": "committed_funding",
+          "label": "Confirmed funding available",
+          "definition": "Add rows marked Committed or Received. Exclude Proposed, Requested, Conditional, and Unknown funding."
+        },
+        {
+          "id": "requested_funding_total",
+          "label": "Requested funding",
+          "definition": "Add only rows marked Requested. Show these funds separately from confirmed funding."
+        },
+        {
+          "id": "funding_gap",
+          "label": "Funding gap",
+          "definition": "Subtract confirmed funding available from total uses. Report zero if confirmed funding fully covers uses. Mark the result incomplete when a relevant input is missing."
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Business Debt Schedule",
+      "filename": "05_Business_Debt_Schedule",
+      "description": "Record debt balances, payment terms, security, and repayment dates.",
+      "audience": "Businesses or project entities assembling a current list of obligations.",
+      "instructions": [
+        "Use current lender or account records and record a common as-of date. Reconcile differences before relying on totals.",
+        "Include loans, lines drawn, leases, and other obligations relevant to the transaction. Record undrawn amounts separately.",
+        "If there is no business debt, record that explicitly. Leave unknown amounts blank and use zero only when confirmed.",
+        "Use XLSX for automatic totals. Other formats provide calculation definitions for manual totals.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "debt_context",
+          "title": "Schedule context",
+          "description": "Identify whose obligations are included and the date they were measured.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "debt_borrower",
+              "label": "Borrowing entity",
+              "type": "text",
+              "help": "The entity whose obligations appear below."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "currency",
+              "label": "Reporting currency",
+              "type": "text",
+              "help": "Use one three-letter currency code, such as USD, consistently. Label any conversions and record their basis."
+            },
+            {
+              "id": "debt_status",
+              "label": "Does the entity have debt?",
+              "type": "select",
+              "help": "Choose confirmed no debt only when it has been verified.",
+              "options": [
+                "Has debt",
+                "No debt confirmed",
+                "Unknown"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "obligations",
+          "title": "Existing obligations",
+          "description": "Enter one obligation per row. Use a descriptive account reference instead of a full account number.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "obligation_name",
+              "label": "Lender or obligation description",
+              "type": "text",
+              "help": "Provide a name or internal reference appropriate for the recipient."
+            },
+            {
+              "id": "obligation_type",
+              "label": "Obligation type",
+              "type": "text",
+              "help": "For example, term loan, line of credit, lease, or other obligation."
+            },
+            {
+              "id": "balance",
+              "label": "Outstanding balance",
+              "type": "currency",
+              "help": "Use the outstanding balance on the as-of date.",
+              "unit": "Reporting currency",
+              "required": true
+            },
+            {
+              "id": "undrawn",
+              "label": "Undrawn availability",
+              "type": "currency",
+              "help": "Leave blank if not applicable. Undrawn availability is separate from debt.",
+              "unit": "Reporting currency"
+            },
+            {
+              "id": "interest_rate",
+              "label": "Interest rate (%)",
+              "type": "percent",
+              "help": "Enter the stated interest rate and use the notes for variable-rate terms.",
+              "unit": "Percentage points"
+            },
+            {
+              "id": "payment",
+              "label": "Scheduled payment",
+              "type": "currency",
+              "help": "Record the current regular payment amount. Add unusual or one-time payments to the notes.",
+              "unit": "Reporting currency",
+              "required": true
+            },
+            {
+              "id": "frequency",
+              "label": "Payment frequency",
+              "type": "select",
+              "help": "Use Other for custom schedules and Unknown until the frequency is verified.",
+              "options": [
+                "Weekly",
+                "Every two weeks",
+                "Twice monthly",
+                "Monthly",
+                "Quarterly",
+                "Semiannual",
+                "Annual",
+                "One-time",
+                "Other",
+                "Unknown"
+              ],
+              "required": true
+            },
+            {
+              "id": "maturity",
+              "label": "Maturity date",
+              "type": "date",
+              "help": "Use the contract date or identify the date as unconfirmed."
+            },
+            {
+              "id": "security_guarantees",
+              "label": "Collateral, liens, and guarantees",
+              "type": "textarea",
+              "help": "Describe existing security and any guarantees relevant to this obligation."
+            },
+            {
+              "id": "obligation_source",
+              "label": "Source, terms, and notes",
+              "type": "textarea",
+              "help": "Cite the statement or agreement and date. Note balloon payments, payoffs, or changes not reflected in the periodic payment."
+            }
+          ],
+          "defaultRows": 5
+        }
+      ],
+      "calculations": [
+        {
+          "id": "balance_total",
+          "label": "Total drawn debt",
+          "definition": "Add outstanding balances. Report zero only when no debt is confirmed or complete records support zero."
+        },
+        {
+          "id": "annual_payment_total",
+          "label": "Annualized periodic payments",
+          "definition": "Multiply each regular payment by payments per year, then add annualized amounts. Use 52 weekly, 26 every two weeks, 24 twice monthly, 12 monthly, 4 quarterly, 2 semiannual, or 1 annual. Report one-time, custom, and unknown schedules separately and reflect actual payment timing in cash flow."
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Assets & Collateral",
+      "filename": "06_Assets_and_Collateral",
+      "description": "Inventory assets, ownership, valuation evidence, and known claims against them.",
+      "audience": "Businesses and project teams discussing which assets may be relevant to financing.",
+      "instructions": [
+        "List only relevant assets. Listing an asset does not create a pledge or guarantee.",
+        "Keep different valuation bases visible. Confirm acceptable valuation date, basis, and documentation with the lender.",
+        "List each secured obligation once when totaling balances. Flag shared liens so a security position can be reviewed.",
+        "Use XLSX for automatic totals. Other formats provide calculation definitions for manual totals.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "collateral_context",
+          "title": "Schedule context",
+          "description": "Identify the reporting entity and the reason for preparing the schedule.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "collateral_borrower",
+              "label": "Business or project name",
+              "type": "text",
+              "help": "Identify the entity compiling the schedule."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "currency",
+              "label": "Reporting currency",
+              "type": "text",
+              "help": "Use one three-letter currency code, such as USD, consistently. Label any conversions and record their basis."
+            },
+            {
+              "id": "collateral_purpose",
+              "label": "Scope and anticipated use",
+              "type": "textarea",
+              "help": "Describe which assets and ownership interests are covered."
+            }
+          ]
+        },
+        {
+          "id": "assets",
+          "title": "Asset and lien inventory",
+          "description": "Include known interests, available evidence, and claims affecting each asset.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "asset_name",
+              "label": "Asset description and reference",
+              "type": "text",
+              "help": "Identify the asset without exposing a sensitive account number."
+            },
+            {
+              "id": "asset_class",
+              "label": "Asset class and location",
+              "type": "text",
+              "help": "For example, equipment, real estate, inventory, or receivables."
+            },
+            {
+              "id": "asset_owner",
+              "label": "Legal owner or interest holder",
+              "type": "text",
+              "help": "Record title holder, ownership percentage where known, and any shared interest."
+            },
+            {
+              "id": "estimated_value",
+              "label": "Estimated value of reported interest",
+              "type": "currency",
+              "help": "Report the value for the interest listed and identify its valuation basis.",
+              "unit": "Reporting currency"
+            },
+            {
+              "id": "valuation_date",
+              "label": "Valuation date",
+              "type": "date",
+              "help": "Date the estimate or valuation applies to."
+            },
+            {
+              "id": "valuation_basis",
+              "label": "Valuation basis and evidence",
+              "type": "text",
+              "help": "Name the method or basis and cite the source, such as appraisal, purchase record, or owner estimate."
+            },
+            {
+              "id": "lien_claim",
+              "label": "Known lien or other claim",
+              "type": "textarea",
+              "help": "Identify priority and creditor if known. Explain claims or restrictions needing review."
+            },
+            {
+              "id": "secured_balance",
+              "label": "Associated secured balance",
+              "type": "currency",
+              "help": "Current balance tied to the asset. Count a shared secured obligation only once.",
+              "unit": "Reporting currency"
+            },
+            {
+              "id": "evidence",
+              "label": "Evidence and unresolved items",
+              "type": "textarea",
+              "help": "Record the source for ownership, valuation, and liens, and any follow-up required."
+            }
+          ],
+          "defaultRows": 5
+        }
+      ],
+      "calculations": [
+        {
+          "id": "asset_value_total",
+          "label": "Reported value total",
+          "definition": "Add reported values only where amounts use a comparable basis and currency. The total is not the amount a lender will lend."
+        },
+        {
+          "id": "secured_balance_total",
+          "label": "Known secured balance total",
+          "definition": "Add recorded secured balances without duplicating obligations that cover several assets."
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Financial Projections",
+      "filename": "07_Financial_Projections",
+      "description": "Build a 24-month forecast with documented assumptions, profit and loss, and cash flow.",
+      "audience": "New and established businesses or project teams explaining operating and repayment assumptions.",
+      "instructions": [
+        "Forecast 24 consecutive months. Use one reporting currency and the same months in profit and loss and cash flow.",
+        "Record the basis for each major income, expense, timing, and financing assumption. Keep historical results outside the forecast or label them clearly.",
+        "Enter zero where you expect no activity. Leave an uncertain input blank and flag the forecast as incomplete until the needed assumptions are available.",
+        "Use XLSX for automatic totals. Other formats provide calculation definitions for manual totals.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "forecast_context",
+          "title": "Forecast context",
+          "description": "Identify the scenario, start month, reporting currency, and opening cash.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "forecast_entity",
+              "label": "Business or project name",
+              "type": "text",
+              "help": "Use the same name across the funding file."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "currency",
+              "label": "Reporting currency",
+              "type": "text",
+              "help": "Use one three-letter currency code, such as USD, consistently. Label any conversions and record their basis."
+            },
+            {
+              "id": "scenario",
+              "label": "Forecast scenario",
+              "type": "text",
+              "help": "For example, expected case or lower-revenue case."
+            },
+            {
+              "id": "forecast_start",
+              "label": "First forecast month",
+              "type": "month",
+              "help": "Start with the first of the 24 consecutive forecast months."
+            },
+            {
+              "id": "opening_cash",
+              "label": "Opening cash in first forecast month",
+              "type": "currency",
+              "help": "Cash available immediately before the first month's receipts and payments.",
+              "unit": "Reporting currency",
+              "period": "First forecast month",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "assumptions",
+          "title": "Key assumptions",
+          "description": "Use a row for each material assumption about revenue, costs, working capital, financing, or cash timing.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "assumption_driver",
+              "label": "Assumption or driver",
+              "type": "text",
+              "help": "For example, units, pricing, seasonality, payment timing, staffing, or interest."
+            },
+            {
+              "id": "assumption_value",
+              "label": "Value, basis, and timing",
+              "type": "textarea",
+              "help": "Describe the value and unit, which months it applies to, and how it was estimated."
+            },
+            {
+              "id": "assumption_source",
+              "label": "Evidence or source",
+              "type": "text",
+              "help": "Cite available records or identify an unconfirmed basis."
+            },
+            {
+              "id": "assumption_status",
+              "label": "Status",
+              "type": "select",
+              "help": "Record how well supported the assumption is.",
+              "options": [
+                "Supplied",
+                "Estimated",
+                "Projected",
+                "Confirmed",
+                "Missing",
+                "Not applicable"
+              ]
+            }
+          ],
+          "defaultRows": 5
+        },
+        {
+          "id": "profit_and_loss",
+          "title": "Profit and loss forecast",
+          "description": "Report earned revenue and incurred expenses, regardless of when cash changes hands. Use positive amounts for all expenses.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "pl_month",
+              "label": "Month",
+              "type": "month",
+              "help": "Enter the calendar month in chronological order. Use the same dates for the profit and loss and cash flow schedules.",
+              "period": "Monthly"
+            },
+            {
+              "id": "earned_revenue",
+              "label": "Earned revenue",
+              "type": "currency",
+              "help": "Revenue earned during the period. Cash collection can occur in a different month.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "cost_of_sales",
+              "label": "Direct cost of sales",
+              "type": "currency",
+              "help": "Costs attributed to earning that month's revenue.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "operating_expenses",
+              "label": "Operating expenses",
+              "type": "currency",
+              "help": "Exclude depreciation, interest, and income tax when listed separately.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "depreciation",
+              "label": "Depreciation and amortization",
+              "type": "currency",
+              "help": "Noncash expense when applicable. Exclude capital purchases.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "interest_expense",
+              "label": "Interest expense",
+              "type": "currency",
+              "help": "Interest incurred for the month. Exclude loan principal.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "income_tax_expense",
+              "label": "Income tax expense",
+              "type": "currency",
+              "help": "Income tax expense expected for the period, where applicable.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            }
+          ],
+          "defaultRows": 24
+        },
+        {
+          "id": "cash_flow",
+          "title": "Cash-flow forecast",
+          "description": "Use actual or expected cash receipt and payment dates. Show positive amounts for both inflows and outflows.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "cash_month",
+              "label": "Month",
+              "type": "month",
+              "help": "Enter the calendar month in chronological order. Use the same dates for the profit and loss and cash flow schedules.",
+              "period": "Monthly"
+            },
+            {
+              "id": "cash_receipts",
+              "label": "Operating cash received",
+              "type": "currency",
+              "help": "Operating receipts expected to clear during the month, including collection of prior receivables.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "cash_operating_payments",
+              "label": "Operating cash paid",
+              "type": "currency",
+              "help": "Payments to vendors, staff, and overhead. Exclude capital spending, debt payments, and taxes listed separately.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "capital_spending",
+              "label": "Capital spending",
+              "type": "currency",
+              "help": "Cash paid for equipment or other long-lived assets.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "loan_proceeds",
+              "label": "Loan proceeds received",
+              "type": "currency",
+              "help": "Cash disbursements expected from loans. Add the funding status in the assumptions.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "equity_contributions",
+              "label": "Equity contributions received",
+              "type": "currency",
+              "help": "Cash from equity or sponsor contributions. Record remaining conditions in the assumptions.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "principal_payments",
+              "label": "Loan principal paid",
+              "type": "currency",
+              "help": "Cash used to reduce outstanding principal.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "interest_paid",
+              "label": "Interest paid",
+              "type": "currency",
+              "help": "Cash interest expected to be paid during the month.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "cash_taxes_paid",
+              "label": "Income taxes paid",
+              "type": "currency",
+              "help": "Cash tax payments expected during the month where applicable.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            },
+            {
+              "id": "owner_distributions",
+              "label": "Owner distributions",
+              "type": "currency",
+              "help": "Cash expected to be distributed to owners, where applicable.",
+              "unit": "Reporting currency",
+              "period": "Monthly",
+              "required": true
+            }
+          ],
+          "defaultRows": 24
+        },
+        {
+          "id": "forecast_review",
+          "title": "Repayment and forecast review",
+          "description": "Explain the link between cash flow and repayment, and highlight unresolved forecast risks.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "forecast_repayment",
+              "label": "Repayment approach",
+              "type": "textarea",
+              "help": "Identify when repayment starts, the planned source of cash, and what cash coverage depends on."
+            },
+            {
+              "id": "forecast_gaps",
+              "label": "Missing assumptions and sensitivity",
+              "type": "textarea",
+              "help": "Explain months with cash shortfalls and how changes in sales, costs, collection timing, or funding could affect the result."
+            },
+            {
+              "id": "forecast_status",
+              "label": "Forecast status",
+              "type": "select",
+              "help": "Use Incomplete while required amounts or key assumptions still need work.",
+              "options": [
+                "Incomplete",
+                "Draft for review",
+                "Reviewed with assumptions noted"
+              ]
+            }
+          ]
+        }
+      ],
+      "calculations": [
+        {
+          "id": "net_profit",
+          "label": "Monthly net profit or loss",
+          "definition": "Subtract direct cost of sales, operating expenses, depreciation, interest expense, and income tax expense from earned revenue. Compute for complete months."
+        },
+        {
+          "id": "net_cash",
+          "label": "Monthly net change in cash",
+          "definition": "Add operating receipts, loan proceeds, and equity contributions. Subtract operating cash paid, capital spending, principal, interest, income taxes paid, and distributions. Compute for complete months."
+        },
+        {
+          "id": "closing_cash",
+          "label": "Monthly closing cash",
+          "definition": "Add the net change in cash to opening cash. Carry closing cash to the next month. Leave it unresolved when the opening cash or an earlier month's cash change is missing."
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Personal Financial Statement",
+      "filename": "08_Personal_Financial_Statement",
+      "description": "Summarize personal assets, liabilities, income, expenses, and contingent obligations.",
+      "audience": "People asked by the selected lender to organize relevant personal financial information.",
+      "instructions": [
+        "Complete this preparation worksheet only when relevant to your financing path. Confirm who must provide a statement and whether the lender requires its own form.",
+        "Use a consistent statement date, reporting currency, and ownership basis. Identify jointly held interests and record how values were allocated.",
+        "Leave out identity and full financial account numbers. Keep the completed worksheet private.",
+        "Use XLSX for automatic totals. Other formats provide calculation definitions for manual totals.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "statement_context",
+          "title": "Statement context",
+          "description": "Identify the person or ownership basis covered by the statement.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "statement_name",
+              "label": "Statement prepared for",
+              "type": "text",
+              "help": "Use a name or an internal reference appropriate to the intended recipient."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "currency",
+              "label": "Reporting currency",
+              "type": "text",
+              "help": "Use one three-letter currency code, such as USD, consistently. Label any conversions and record their basis."
+            },
+            {
+              "id": "statement_basis",
+              "label": "Ownership and statement basis",
+              "type": "textarea",
+              "help": "Identify individual or jointly held interests where relevant, and explain any different valuation dates."
+            }
+          ]
+        },
+        {
+          "id": "personal_assets",
+          "title": "Personal assets",
+          "description": "Enter one relevant asset or group per row. Values should reflect the reported ownership interest.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "personal_asset",
+              "label": "Asset or category",
+              "type": "text",
+              "help": "For example, cash, investments, real estate, or another asset."
+            },
+            {
+              "id": "personal_asset_interest",
+              "label": "Interest or ownership basis",
+              "type": "text",
+              "help": "Describe owned share or the basis for including the asset."
+            },
+            {
+              "id": "personal_asset_value",
+              "label": "Value of reported interest",
+              "type": "currency",
+              "help": "Report value as of the statement date or explain the date difference.",
+              "unit": "Reporting currency",
+              "required": true
+            },
+            {
+              "id": "personal_asset_source",
+              "label": "Source and valuation date",
+              "type": "textarea",
+              "help": "Describe how the asset was valued and any uncertainty."
+            }
+          ],
+          "defaultRows": 5
+        },
+        {
+          "id": "personal_liabilities",
+          "title": "Personal liabilities",
+          "description": "Report outstanding amounts once. List contingent obligations separately below.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "personal_liability",
+              "label": "Liability or category",
+              "type": "text",
+              "help": "For example, mortgage, installment debt, tax due, or another obligation."
+            },
+            {
+              "id": "personal_liability_balance",
+              "label": "Outstanding balance",
+              "type": "currency",
+              "help": "Record the amount attributable to the reporting person or ownership basis.",
+              "unit": "Reporting currency",
+              "required": true
+            },
+            {
+              "id": "personal_liability_payment",
+              "label": "Regular payment amount",
+              "type": "currency",
+              "help": "Identify payment frequency and exceptions in the notes.",
+              "unit": "Reporting currency"
+            },
+            {
+              "id": "personal_liability_source",
+              "label": "Frequency, source, and notes",
+              "type": "textarea",
+              "help": "Identify the scheduled payment frequency and the record that supports the balance."
+            }
+          ],
+          "defaultRows": 5
+        },
+        {
+          "id": "income_and_expenses",
+          "title": "Income and expenses",
+          "description": "Show income and expenses for the same annual period and explain the reporting basis.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "personal_annual_period",
+              "label": "Annual reporting period",
+              "type": "text",
+              "help": "For example, year ended December 31 or next 12 months projected."
+            },
+            {
+              "id": "annual_income",
+              "label": "Annual income",
+              "type": "currency",
+              "help": "Use a consistent basis and describe source categories and how amounts are estimated.",
+              "unit": "Reporting currency",
+              "period": "Annual",
+              "required": true
+            },
+            {
+              "id": "annual_expenses",
+              "label": "Annual expenses",
+              "type": "currency",
+              "help": "State what expenses include and whether debt repayments and taxes are included.",
+              "unit": "Reporting currency",
+              "period": "Annual",
+              "required": true
+            },
+            {
+              "id": "personal_income_notes",
+              "label": "Basis and source records",
+              "type": "textarea",
+              "help": "Distinguish historical amounts from estimates. Identify exceptional amounts or uncertain timing."
+            }
+          ]
+        },
+        {
+          "id": "contingent_obligations",
+          "title": "Contingent obligations",
+          "description": "Show guarantees and possible obligations separately from current liabilities unless your reporting basis requires another treatment.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "contingent_obligation",
+              "label": "Potential obligation",
+              "type": "text",
+              "help": "Describe the guarantee or other possible obligation and who owes it."
+            },
+            {
+              "id": "contingent_amount",
+              "label": "Potential amount",
+              "type": "currency",
+              "help": "Record the estimated exposure if known.",
+              "unit": "Reporting currency"
+            },
+            {
+              "id": "contingent_status",
+              "label": "Trigger, timing, and status",
+              "type": "textarea",
+              "help": "Summarize the event that would make it payable, current status, and whether any amount is already in liabilities."
+            }
+          ],
+          "defaultRows": 3
+        }
+      ],
+      "calculations": [
+        {
+          "id": "personal_asset_total",
+          "label": "Total assets",
+          "definition": "Add values on the reported ownership basis."
+        },
+        {
+          "id": "personal_liabilities_total",
+          "label": "Total liabilities",
+          "definition": "Add current outstanding balances. Show contingent exposure separately unless already included and disclosed."
+        },
+        {
+          "id": "net_worth",
+          "label": "Net worth",
+          "definition": "Subtract total liabilities from total assets. Mark the result incomplete when a relevant amount is unknown."
+        },
+        {
+          "id": "annual_surplus",
+          "label": "Annual income less expenses",
+          "definition": "Subtract annual expenses from annual income for the same period."
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Business Contacts & References",
+      "filename": "09_Business_Contacts_and_References",
+      "description": "Organize advisors, service providers, and references who may verify relevant information.",
+      "audience": "Borrowers assembling a short contact list for an agreed purpose.",
+      "instructions": [
+        "Only list contacts that matter to the transaction. Confirm reference requirements with the selected lender.",
+        "Use business contact details where possible. Ask before sharing a contact’s information, and record any limits.",
+        "Listing a person or organization here does not authorize anyone to contact them.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "contact_context",
+          "title": "Purpose and scope",
+          "description": "Identify which transaction this list supports.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "references_project",
+              "label": "Business or project name",
+              "type": "text",
+              "help": "Use the name from your planning brief."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "reference_purpose",
+              "label": "Purpose of the list",
+              "type": "textarea",
+              "help": "Record what needs verification and who may receive the list."
+            }
+          ]
+        },
+        {
+          "id": "contacts",
+          "title": "Business contacts and references",
+          "description": "List accountants, banks, legal and insurance contacts, or relevant customer or supplier references as needed.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "contact_name",
+              "label": "Name or role",
+              "type": "text",
+              "help": "Record the contact person or a shared role."
+            },
+            {
+              "id": "contact_org",
+              "label": "Organization",
+              "type": "text",
+              "help": "Identify the business or organization."
+            },
+            {
+              "id": "contact_category",
+              "label": "Relationship",
+              "type": "select",
+              "help": "Describe what the contact knows about the business or project.",
+              "options": [
+                "Banking",
+                "Accounting",
+                "Legal",
+                "Insurance",
+                "Customer",
+                "Supplier",
+                "Other"
+              ]
+            },
+            {
+              "id": "contact_business_details",
+              "label": "Business contact details",
+              "type": "text",
+              "help": "Use the agreed work email or phone number."
+            },
+            {
+              "id": "contact_verification",
+              "label": "What they can confirm",
+              "type": "textarea",
+              "help": "Describe the specific project, record, or period they can speak to."
+            },
+            {
+              "id": "contact_terms",
+              "label": "Permission and boundaries",
+              "type": "textarea",
+              "help": "Record whether sharing was approved, when, and for what recipient or purpose. Note any limits."
+            }
+          ],
+          "defaultRows": 5
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Loan Preparation Checklist",
+      "filename": "10_Loan_Preparation_Checklist",
+      "description": "Track what is needed in each phase, who owns it, and what should happen next.",
+      "audience": "Business and project teams managing the funding file from planning through closing.",
+      "instructions": [
+        "Start in the phase that fits your situation and track only applicable items. Additional information can be requested later.",
+        "A supplied record may still need review. Use Confirmed only after the relevant person verifies it.",
+        "Identify the lender, program, or transaction behind a supplemental request and confirm the actual requirements with the lender.",
+        "Check lender instructions before ordering paid reports. Preparation progress does not indicate the probability of approval.",
+        "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."
+      ],
+      "sections": [
+        {
+          "id": "tracker_context",
+          "title": "Checklist context",
+          "description": "Name the project and assign responsibility for maintaining the checklist.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "checklist_project",
+              "label": "Business or project name",
+              "type": "text",
+              "help": "Use the name from your planning brief."
+            },
+            {
+              "id": "as_of",
+              "label": "As-of date",
+              "type": "date",
+              "help": "Date the information is current through."
+            },
+            {
+              "id": "checklist_owner",
+              "label": "Checklist owner",
+              "type": "text",
+              "help": "Identify the person or role that follows up."
+            },
+            {
+              "id": "checklist_scope",
+              "label": "Financing path or scope",
+              "type": "textarea",
+              "help": "Record the loan or project type. Include lender requirements only after they are confirmed."
+            }
+          ]
+        },
+        {
+          "id": "phase_1",
+          "title": "Phase 1. Planning and intake",
+          "description": "Review the project and funding purpose, milestones, preliminary budget, ownership and experience, funds available, repayment assumptions, debt, security questions, records on hand, and planning gaps.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "planning_output",
+              "label": "Next decision",
+              "type": "textarea",
+              "help": "Record the draft Planning & Funding Brief, agreed priorities, and decision to refine the plan, prepare the funding file, or resolve a major unknown."
+            }
+          ]
+        },
+        {
+          "id": "phase_2",
+          "title": "Phase 2. Core financial file",
+          "description": "Review the ownership profile, management background, detailed sources and uses, available financials, tax returns or bank statements as relevant, debt, assets, forecasts, and cost or revenue evidence.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "core_output",
+              "label": "Next decision",
+              "type": "textarea",
+              "help": "Record the funding file and what the borrower needs to review or confirm."
+            }
+          ]
+        },
+        {
+          "id": "phase_3",
+          "title": "Phase 3. Lender underwriting",
+          "description": "Track the chosen lender’s forms, entity records, signers, identity and credit authorization, personal records if required, working-capital reports, feasibility, and transaction supplements.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "underwriting_output",
+              "label": "Next decision",
+              "type": "textarea",
+              "help": "Record lender-specific requirements, remaining questions, and which authorization is needed before any sharing."
+            }
+          ]
+        },
+        {
+          "id": "phase_4",
+          "title": "Phase 4. Closing conditions",
+          "description": "Track lender instructions for valuation, title and liens, environmental or site records, insurance, equity and payoffs, borrowing authority, agreements, and verified disbursement.",
+          "repeatable": false,
+          "fields": [
+            {
+              "id": "closing_output",
+              "label": "Next decision",
+              "type": "textarea",
+              "help": "Record conditions still open, responsible people, confirmation dates, and the next closing decision."
+            }
+          ]
+        },
+        {
+          "id": "items",
+          "title": "Item tracker",
+          "description": "Add rows for items the project or lender actually needs. Do not enter sensitive document data in the tracker.",
+          "repeatable": true,
+          "fields": [
+            {
+              "id": "checklist_phase",
+              "label": "Phase",
+              "type": "select",
+              "help": "Choose when this item applies.",
+              "options": [
+                "Planning and intake",
+                "Core financial file",
+                "Lender underwriting",
+                "Closing conditions"
+              ]
+            },
+            {
+              "id": "checklist_item",
+              "label": "Document or action",
+              "type": "text",
+              "help": "Identify the record to request, question to resolve, or action to complete."
+            },
+            {
+              "id": "applicability",
+              "label": "Applicability",
+              "type": "select",
+              "help": "Mark items needing confirmation as Unsure.",
+              "options": [
+                "Applicable",
+                "Not applicable",
+                "Unsure"
+              ]
+            },
+            {
+              "id": "item_status",
+              "label": "Status",
+              "type": "select",
+              "help": "Provided means received. Needs review means the record or the fact still requires verification.",
+              "options": [
+                "Not requested",
+                "Requested",
+                "Provided",
+                "Needs review",
+                "Confirmed",
+                "Not applicable"
+              ]
+            },
+            {
+              "id": "item_owner",
+              "label": "Responsible role",
+              "type": "text",
+              "help": "Name the person or role who can take the next step."
+            },
+            {
+              "id": "item_period",
+              "label": "Reporting period or as-of date",
+              "type": "text",
+              "help": "Record the time period covered or the date information is current."
+            },
+            {
+              "id": "item_source",
+              "label": "Source or supporting record",
+              "type": "text",
+              "help": "Record the reference to the document, lender request, or other evidence."
+            },
+            {
+              "id": "item_follow_up",
+              "label": "Next action",
+              "type": "textarea",
+              "help": "Write the next step and any dependency."
+            },
+            {
+              "id": "item_due",
+              "label": "Target date",
+              "type": "date",
+              "help": "Enter the next milestone or follow-up date if known."
+            }
+          ],
+          "defaultRows": 6
+        }
+      ]
+    }
+  ]
+}

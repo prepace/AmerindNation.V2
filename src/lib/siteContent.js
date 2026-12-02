@@ -1,6 +1,5 @@
-export const primaryCta = "Request a Funding & Delivery Assessment";
-
-export const contactHref = "/contact";
+export const primaryCta = "Build your proposal";
+export const proposalHref = "/proposal";
 
 export const services = [
   {

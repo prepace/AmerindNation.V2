@@ -1,0 +1,56 @@
+.funding-library .funding-lede { max-width: 65ch; }
+.funding-download-actions { margin-top: 1.25rem; }
+.funding-download-actions .pd-button { flex-wrap: wrap; column-gap: .85rem; row-gap: .25rem; }
+.funding-download-actions .funding-help-button { color: var(--pd-forest); background: #fff; box-shadow: 0 1px 2px #19382f22; }
+.funding-download-actions .funding-help-button:hover { background: #edf3ec; }
+.funding-download-actions .funding-zip-size { font-size: .77rem; font-weight: 400; }
+.funding-format-guide { max-width: 48rem; padding: 1rem 0; margin-top: 1.7rem; border-block: 1px solid var(--pd-rule); }
+.funding-format-guide dl { margin-top: .8rem; }
+.funding-format-guide dl > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; margin: .45rem 0; }
+.funding-format-guide dt { font-weight: 600; }
+.funding-format-guide dd { color: var(--pd-muted); }
+.funding-revision { margin: 1.6rem 0 .85rem; font-size: .84rem; color: var(--pd-muted); }
+.funding-library-table { border: 1px solid var(--pd-rule); border-radius: 4px; overflow: hidden; }
+.funding-template-table { width: 100%; table-layout: fixed; background: #fff; }
+.funding-template-table tbody tr + tr { border-top: 1px solid var(--pd-rule); }
+.funding-template-table tbody :is(th, td) { padding: 1rem; }
+.funding-template-table .funding-template-summary { text-align: left; font-weight: 400; }
+.funding-template-table tbody tr:nth-child(even) { background: #f7f8f4; }
+.funding-template-action-cell { width: 440px; }
+.funding-template-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .45rem; }
+.funding-template-title { display: block; color: var(--pd-forest); font: 400 1.27rem/1.24 var(--pd-serif); }
+.funding-template-summary p { margin-top: .32rem; font-size: .87rem; line-height: 1.55; }
+.funding-template-summary .funding-template-audience { color: var(--pd-muted); font-size: .79rem; }
+.funding-template-summary a { display: inline-block; margin-top: .35rem; color: var(--pd-forest); font-size: .79rem; text-decoration: underline; }
+.funding-file-action { display: inline-grid; width: 44px; height: 44px; place-items: center; color: var(--pd-forest); border: 1px solid #c2cec4; border-radius: 4px; background: #fff; vertical-align: middle; }
+.funding-file-action:hover { color: #12362d; background: #eaf0e8; border-color: var(--pd-forest); }
+.funding-format-action { display: inline-flex; align-items: center; width: auto; gap: .4rem; padding-inline: .55rem; white-space: nowrap; font-size: .83rem; font-weight: 600; }
+.funding-file-action.funding-preview-action { background: #edf3ec; }
+.funding-file-action.funding-preview-action:hover { background: #dce9dd; }
+.funding-file-icon { display: block; width: 20px; height: 20px; flex: none; }
+.funding-template-dialog { padding: 0; margin: auto; width: min(960px, calc(100% - 24px)); height: min(860px, calc(100dvh - 24px)); color: var(--pd-ink); background: #fff; border: 1px solid var(--pd-rule); border-radius: 6px; }
+.funding-template-dialog::backdrop { background: rgba(19, 42, 35, .75); }
+body:has(.funding-template-dialog[open]) { overflow: hidden; }
+.funding-preview-panel { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+.funding-preview-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; background: #fbfaf6; border-bottom: 1px solid var(--pd-rule); }
+.funding-preview-header h3 { font-size: clamp(1.2rem, 3vw, 1.6rem); margin: 0 0 .25rem; }
+.funding-preview-header a { color: var(--pd-forest); font-size: .87rem; text-decoration: underline; }
+.funding-preview-links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+.funding-preview-close { flex: none; cursor: pointer; font-size: 1.65rem; }
+.funding-preview-document { display: block; width: 100%; height: 100%; border: 0; background: #e9ede6; }
+.funding-library-handoff { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: 2rem; padding: clamp(1rem, 3vw, 2rem); background: #edf1e9; border-left: 3px solid var(--pd-forest); }
+.funding-library-handoff h3 { margin-bottom: .4rem; font-size: 1.45rem; }
+.funding-library-handoff p { max-width: 66ch; }
+.funding-library-handoff a { flex-shrink: 0; }
+@media (max-width: 825px) {
+  .funding-template-table :is(tbody, tbody tr, th.funding-template-summary, td.funding-template-action-cell) { display: block; width: 100%; }
+  .funding-template-table th.funding-template-summary { padding-bottom: .6rem; }
+  .funding-template-table td.funding-template-action-cell { padding-top: 0; }
+  .funding-template-actions { justify-content: flex-start; }
+}
+@media (max-width: 690px) {
+  .funding-library-handoff { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 390px) {
+  .funding-format-guide dl > div { grid-template-columns: 1fr; gap: .1rem; margin-bottom: .65rem; }
+}

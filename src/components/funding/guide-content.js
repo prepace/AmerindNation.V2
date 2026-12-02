@@ -1,0 +1,171 @@
+export const channels = ["Private Lenders", "Local Banks", "CDFIs/CDCs", "National Banks"];
+
+export const preparationGroups = [
+  {
+    label: "Core",
+    detail: "Include this topic in your reusable file. Mark any figures or assumptions you still need to develop.",
+    items: [
+      "Business or project summary",
+      "Amount, purpose, timing, and sources and uses",
+      "Business ownership and management background",
+      "Repayment plan and financial projections",
+      "Existing business debt schedule, including confirmation of no debt",
+    ],
+  },
+  {
+    label: "If applicable",
+    detail: "Gather records that fit your business stage and transaction.",
+    items: [
+      "Current and historical business financial statements",
+      "Assets, collateral, valuations, and existing liens",
+      "Contracts, purchase orders, leases, or other support for expected revenue",
+      "Receivables, payables, and inventory reports",
+    ],
+  },
+  {
+    label: "Lender confirms",
+    detail: "Ask the lender or program which form, people, reporting period, or authorization it needs.",
+    items: [
+      "Business tax returns and bank statements",
+      "Personal financial statements and personal tax returns",
+      "Credit authorization and identity verification",
+      "Entity records, borrowing authority, and required signatures",
+      "Program eligibility and lender application forms",
+    ],
+  },
+];
+
+export const phases = [
+  {
+    id: "intake",
+    title: "Planning and intake",
+    purpose: "Understand the project and decide which parts of the plan need work.",
+    items: [
+      "Business or project overview and current stage",
+      "Goals, milestones, timing, and approximate funding need",
+      "Preliminary uses of funds and total project costs",
+      "Ownership, management experience, and key participants",
+      "Available equity, other funding, and each source’s status",
+      "Revenue model, anticipated repayment or exit, and key assumptions",
+      "Existing debt, possible collateral, and guarantee preferences at a summary level",
+      "Available plans and records, and gaps to work through together",
+    ],
+    outcome: "Draft a Planning & Funding Brief and agree on priorities. Decide whether to refine the plan, build the core file, or resolve a major unknown first.",
+  },
+  {
+    id: "core",
+    title: "Core financial file",
+    purpose: "Prepare business and financial information you can reuse.",
+    items: [
+      "Business & Ownership Profile and Management Background",
+      "Detailed Sources & Uses, with quotes or assumptions identified",
+      "Relevant historical and current profit and loss statements and balance sheets",
+      "Available business tax returns and bank statements for the applicable period",
+      "Business Debt Schedule, including confirmation if there is no debt",
+      "Assets & Collateral, including ownership and existing liens where relevant",
+      "Financial Projections with assumptions and a repayment explanation",
+      "Relevant contracts, orders, leases, or other support for costs and revenue",
+    ],
+    outcome: "Build a draft funding file with relevant records and a focused gap list. Review the dates, narrative, assumptions, and amounts before moving forward.",
+  },
+  {
+    id: "underwriting",
+    title: "Lender underwriting",
+    purpose: "Gather the information the selected lender requests to evaluate the transaction.",
+    items: [
+      "Current lender application and required disclosures",
+      "Formation and governance records, tax-ID confirmation, and authorized signers as requested",
+      "Financial statements and tax returns for owners or guarantors where required",
+      "Identification and lender-approved credit authorization handled through the appropriate private process",
+      "Receivables and payables aging reports and inventory detail where relevant",
+      "Additional business-plan, feasibility, or transaction support as needed",
+      "Business Contacts & References when useful or requested",
+      "Transaction supplements, program eligibility evidence, and explanations of exceptions",
+    ],
+    outcome: "Prepare the lender-specific file and track remaining questions. Ask the lender which parties and reporting periods it needs before collecting additional records.",
+  },
+  {
+    id: "closing",
+    title: "Closing conditions",
+    purpose: "Coordinate the documents and decisions that remain before the lender can release funds.",
+    items: [
+      "Appraisal, valuation, title, lien, or secured-interest filing work as applicable",
+      "Environmental review, survey, inspections, permits, or other related reports as applicable",
+      "Insurance and any lender-requested endorsements",
+      "Final borrowing authority and required resolutions",
+      "Equity verification, payoff information, and final funding arrangements",
+      "Loan, security, guarantee, and other transaction documents for the approved structure",
+      "Closing statement, verified disbursement arrangements, and remaining conditions",
+    ],
+    outcome: "Confirm who is responsible for each outstanding condition. Share existing reports where useful. Coordinate new paid reports with the lender before ordering them.",
+  },
+];
+
+const materials = {
+  cashForecast: "Cash-flow forecast",
+  cashConversion: "Time between paying expenses and collecting sales",
+  receivables: "Accounts receivable aging, grouped by how long invoices have been outstanding",
+  payables: "Accounts payable aging and inventory detail",
+  supplier: "Supplier quotes, equipment specifications, condition, and available serial or vehicle identification numbers",
+  ownership: "Ownership of the property or assets",
+  installation: "Installation costs",
+  liens: "Existing liens or other claims against the assets",
+  property: "Property description and purchase or refinance details",
+  rents: "Leases, rent roll, and operating income for income-producing property",
+  debt: "Current debt and payment terms",
+  propertyReports: "Available property reports",
+  constructionPlans: "Construction plans, contractor information, and draw schedule",
+  budget: "Project budget, with capital and operating costs and any contingency",
+  permits: "Permits and approvals, including current status",
+  milestones: "Schedule and project milestones",
+  exit: "Repayment or exit plan, with evidence and conditions for replacement financing",
+  purchase: "Purchase terms, seller financials, and transaction structure",
+  valuation: "Valuation support, transition plan, and buyer equity",
+  startup: "Business plan, management experience, startup budget, and market or customer evidence",
+  projections: "Monthly projections with explained assumptions",
+  payoff: "Payoff information and payment history if requested",
+  refinance: "Reason for refinancing and assets available as collateral",
+  bridge: "Defined short-term use of funds",
+  feasibility: "Feasibility evidence",
+  site: "Site control, key delivery contracts, and support for expected revenue, including purchase agreements where relevant",
+  tribalStructure: "The actual borrower’s legal and governance structure",
+  tribalApprovals: "Applicable approvals, authorized signers, and land or site status where relevant",
+  tribalReview: "Transaction requirements confirmed with the lender and counsel",
+  invoices: "Invoices and the proportion of receivables owed by each major customer",
+  paymentTerms: "Payment terms, disputes, credits, and evidence of performance or delivery if requested",
+};
+
+const transactionCards = [
+  ["working-capital", "Working capital", ["cashForecast", "cashConversion", "receivables", "payables"]],
+  ["equipment", "Equipment", ["supplier", "ownership", "installation", "liens"]],
+  ["commercial-real-estate", "Commercial real estate", ["property", "rents", "ownership", "debt", "propertyReports"]],
+  ["construction", "Construction", ["constructionPlans", "budget", "permits", "milestones", "exit"]],
+  ["business-acquisition", "Business acquisition", ["purchase", "valuation"]],
+  ["startup", "Startup", ["startup", "projections"]],
+  ["refinancing", "Refinancing", ["debt", "payoff", "refinance", "liens"]],
+  ["bridge-financing", "Bridge financing", ["bridge", "milestones", "exit"]],
+  ["project-financing", "Project financing", ["feasibility", "budget", "milestones", "site", "permits"]],
+  ["tribal-borrower", "Tribal borrower or Tribal project", ["tribalStructure", "tribalApprovals", "tribalReview"]],
+  ["invoice-factoring", "Invoice factoring", ["receivables", "invoices", "paymentTerms", "liens"]],
+];
+
+export const transactions = transactionCards.map(([id, title, keys]) => ({
+  id,
+  title,
+  materials: keys.map((key) => ({ key, text: materials[key] })),
+}));
+
+export const guideQuestions = [
+  ["Do I need a finished business plan?", "Bring the plan, notes, or idea you have today. We can help decide what needs to be developed before financing conversations move forward."],
+  ["Do I need to fill out all the templates first?", "The templates are optional. Under an agreed engagement, we use the intake conversation and existing records to help prepare relevant documents for your review."],
+  ["What if my files are disorganized?", "Bring the records you have. During the assessment we’ll discuss which materials matter and how to share them."],
+  ["What happens after the first conversation?", "We’ll explain what needs more planning, which records matter, and how to share them. Some projects need clarification, updated records, or lender-specific documentation."],
+  ["Is the checklist the same as the reference sheet?", "The Loan Preparation Checklist tracks the information and documents you need. Business Contacts & References keeps track of people who can help verify information when appropriate."],
+  ["Are the templates free?", "Yes. You can download, edit, and use them for your own business or project. Personalized work follows Amerind Nation’s engagement process."],
+  ["Which download format should I choose?", "Use DOCX to edit a document, PDF to print or annotate, XLSX to work in a spreadsheet, or MD for plain-text editing or use with AI agents. Select the eye icon in the library to fill out a worksheet in your browser. The ZIP also includes an offline HTML version of each template."],
+  ["Do the downloaded HTML forms send you my information?", "Your answers stay in your browser until you choose to save them to a local file. If you want to share completed documents with Amerind, ask the planning team how to send them."],
+  ["What does Help Me Fill These Out do?", "It opens our document-preparation page. Start with the Funding & Delivery Assessment to discuss which documents and further planning fit your project."],
+  ["What happens when I select Start My Funding Plan?", "You’ll open the Funding & Delivery Assessment page, where you can choose a time to talk. We’ll discuss the planning scope, deliverables, and fees or quotation process before you decide how to proceed."],
+  ["Will every lender accept these documents?", "These documents give you a reusable starting point. A lender may request different forms, reporting periods, or evidence. The lender decides whether to approve and fund a loan."],
+  ["Does sharing my records authorize a credit pull or lender submission?", "A credit pull or lender submission requires separate authorization and your direction."],
+];

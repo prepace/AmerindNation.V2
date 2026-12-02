@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Business Debt Schedule | Amerind Nation</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #25332b;
+  --green: #1d4a42;
+  --line: #c8c9bb;
+  --paper: #fbfaf6;
+  --muted: #4b5d50;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 58rem; padding: 1.25rem max(1rem, 4vw) 3rem; }
+header { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; color: var(--green); line-height: 1.15; }
+h1 { margin: .75rem 0; font-size: clamp(2rem, 6vw, 3.4rem); }
+h2 { margin-top: 0; font-size: 1.65rem; }
+p, ul { margin-block: .5rem 1rem; }
+a { color: var(--green); text-underline-offset: .2em; }
+.brand, .hint, small { color: var(--muted); }
+.instructions { margin: 1.25rem 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+button { cursor: pointer; font: inherit; font-weight: 600; border: 1px solid var(--green); border-radius: .2rem; padding: .55rem .85rem; min-height: 2.75rem; color: white; background: var(--green); }
+button:hover { background: #12382e; }
+button.secondary { color: var(--green); background: var(--paper); }
+button.secondary:hover { background: #e3ece5; }
+button.small { margin-inline: .8rem; margin-bottom: .75rem; }
+:focus-visible { outline: 3px solid #9b6a22; outline-offset: 3px; }
+#notice { min-height: 1.5em; color: var(--green); font-weight: 600; }
+.worksheet-section { margin-block: 1rem; padding: 1.1rem; border: 1px solid var(--line); background: white; }
+.row { border: 1px solid var(--line); margin-bottom: .65rem; }
+.row summary { background: #eef1e9; font-weight: 600; padding: .65rem .85rem; cursor: pointer; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.row .fields { padding: .85rem; }
+.field { display: grid; align-content: start; gap: .25rem; }
+.field:has(textarea) { grid-column: 1 / -1; }
+label { font-weight: 600; }
+input, textarea, select { font: inherit; color: var(--ink); width: 100%; min-height: 2.75rem; border: 1px solid #79877a; border-radius: .2rem; padding: .5rem; background: white; }
+textarea { resize: vertical; }
+#calculations { padding: 1.1rem; background: #edf1ea; }
+footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+#print-view { display: none; }
+@page { margin: 16mm; }
+@media print {
+  :root { color: #111; background: white; font-size: 11pt; }
+  body { max-width: none; padding: 0; }
+  #screen-view { display: none; }
+  #print-view { display: block; }
+  #print-view :is(h1, h2, h3, dt) { break-after: avoid; }
+  #print-view h1 { font-size: 24pt; }
+  #print-view h2 { margin-top: 1rem; font-size: 16pt; }
+  #print-view dt { font-weight: 600; }
+  #print-view dd { margin: 0 0 .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body>
+  <div id="screen-view">
+    <header>
+      <p class="brand">Amerind Nation LLC · Version 1.0.0 · Revised 2026-12-02</p>
+      <h1>Business Debt Schedule</h1>
+      <p>Record debt balances, payment terms, security, and repayment dates.</p>
+    </header>
+    <main>
+      <div class="instructions">
+        <h2>Before you start</h2>
+        <ul>
+          <li>Use current lender or account records and record a common as-of date. Reconcile differences before relying on totals.</li>
+          <li>Include loans, lines drawn, leases, and other obligations relevant to the transaction. Record undrawn amounts separately.</li>
+          <li>If there is no business debt, record that explicitly. Leave unknown amounts blank and use zero only when confirmed.</li>
+          <li>Use XLSX for automatic totals. Other formats provide calculation definitions for manual totals.</li>
+          <li>Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize.</li>
+        </ul>
+        <p>Leave unknown values blank and explain gaps in the relevant notes. Use zero only when you know it is correct.</p>
+        <p>This form works on your device. It does not send your answers to Amerind Nation. Use Save My Answers to keep a copy and Load Saved Answers to continue later. Your saved answers are an ordinary file. Keep them in a private location. Closing the page without saving may lose your work.</p>
+      </div>
+      <div class="controls" aria-label="Worksheet actions">
+        <button type="button" id="save-answers">Save My Answers (.json)</button>
+        <button type="button" class="secondary" id="load-answers">Load Saved Answers</button>
+        <button type="button" class="secondary" id="export-md">Download Completed Markdown</button>
+        <button type="button" class="secondary" id="print-answers">Print / Save as PDF</button>
+        <button type="button" class="secondary" id="reset-answers">Reset answers</button>
+        <input type="file" accept="application/json,.json" id="answers-file" hidden>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <noscript><p>Enable JavaScript to use this offline worksheet, or use the editable DOCX, spreadsheet, or print-ready PDF.</p></noscript>
+      <div id="worksheet"></div>
+      <section id="calculations">
+      <h2>Calculation definitions</h2>
+      <p>Calculate these totals manually here or use the spreadsheet version.</p>
+      <ul><li><strong>Total drawn debt</strong> Add outstanding balances. Report zero only when no debt is confirmed or complete records support zero.</li><li><strong>Annualized periodic payments</strong> Multiply each regular payment by payments per year, then add annualized amounts. Use 52 weekly, 26 every two weeks, 24 twice monthly, 12 monthly, 4 quarterly, 2 semiannual, or 1 annual. Report one-time, custom, and unknown schedules separately and reflect actual payment timing in cash flow.</li></ul>
+    </section>
+    </main>
+    <footer>
+      <p>Need help preparing your documents? <a rel="noreferrer" href="https://www.amerindnation.com/document-preparation-consultation?template=05">Help Me Fill These Out</a></p>
+    </footer>
+  </div>
+  <main id="print-view" aria-label="Printable answers"></main>
+  <script type="application/json" id="definition">{"id": "05", "title": "Business Debt Schedule", "filename": "05_Business_Debt_Schedule", "description": "Record debt balances, payment terms, security, and repayment dates.", "audience": "Businesses or project entities assembling a current list of obligations.", "instructions": ["Use current lender or account records and record a common as-of date. Reconcile differences before relying on totals.", "Include loans, lines drawn, leases, and other obligations relevant to the transaction. Record undrawn amounts separately.", "If there is no business debt, record that explicitly. Leave unknown amounts blank and use zero only when confirmed.", "Use XLSX for automatic totals. Other formats provide calculation definitions for manual totals.", "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."], "sections": [{"id": "debt_context", "title": "Schedule context", "description": "Identify whose obligations are included and the date they were measured.", "repeatable": false, "fields": [{"id": "debt_borrower", "label": "Borrowing entity", "type": "text", "help": "The entity whose obligations appear below."}, {"id": "as_of", "label": "As-of date", "type": "date", "help": "Date the information is current through."}, {"id": "currency", "label": "Reporting currency", "type": "text", "help": "Use one three-letter currency code, such as USD, consistently. Label any conversions and record their basis."}, {"id": "debt_status", "label": "Does the entity have debt?", "type": "select", "help": "Choose confirmed no debt only when it has been verified.", "options": ["Has debt", "No debt confirmed", "Unknown"]}]}, {"id": "obligations", "title": "Existing obligations", "description": "Enter one obligation per row. Use a descriptive account reference instead of a full account number.", "repeatable": true, "fields": [{"id": "obligation_name", "label": "Lender or obligation description", "type": "text", "help": "Provide a name or internal reference appropriate for the recipient."}, {"id": "obligation_type", "label": "Obligation type", "type": "text", "help": "For example, term loan, line of credit, lease, or other obligation."}, {"id": "balance", "label": "Outstanding balance", "type": "currency", "help": "Use the outstanding balance on the as-of date.", "unit": "Reporting currency", "required": true}, {"id": "undrawn", "label": "Undrawn availability", "type": "currency", "help": "Leave blank if not applicable. Undrawn availability is separate from debt.", "unit": "Reporting currency"}, {"id": "interest_rate", "label": "Interest rate (%)", "type": "percent", "help": "Enter the stated interest rate and use the notes for variable-rate terms.", "unit": "Percentage points"}, {"id": "payment", "label": "Scheduled payment", "type": "currency", "help": "Record the current regular payment amount. Add unusual or one-time payments to the notes.", "unit": "Reporting currency", "required": true}, {"id": "frequency", "label": "Payment frequency", "type": "select", "help": "Use Other for custom schedules and Unknown until the frequency is verified.", "options": ["Weekly", "Every two weeks", "Twice monthly", "Monthly", "Quarterly", "Semiannual", "Annual", "One-time", "Other", "Unknown"], "required": true}, {"id": "maturity", "label": "Maturity date", "type": "date", "help": "Use the contract date or identify the date as unconfirmed."}, {"id": "security_guarantees", "label": "Collateral, liens, and guarantees", "type": "textarea", "help": "Describe existing security and any guarantees relevant to this obligation."}, {"id": "obligation_source", "label": "Source, terms, and notes", "type": "textarea", "help": "Cite the statement or agreement and date. Note balloon payments, payoffs, or changes not reflected in the periodic payment."}], "defaultRows": 5}], "calculations": [{"id": "balance_total", "label": "Total drawn debt", "definition": "Add outstanding balances. Report zero only when no debt is confirmed or complete records support zero."}, {"id": "annual_payment_total", "label": "Annualized periodic payments", "definition": "Multiply each regular payment by payments per year, then add annualized amounts. Use 52 weekly, 26 every two weeks, 24 twice monthly, 12 monthly, 4 quarterly, 2 semiannual, or 1 annual. Report one-time, custom, and unknown schedules separately and reflect actual payment timing in cash flow."}], "version": "1.0.0"}</script>
+  <script>"use strict";
+
+const definition = JSON.parse(document.getElementById("definition").textContent);
+const { id, filename, title, version, sections, calculations = [] } = definition;
+const form = document.getElementById("worksheet");
+const notice = document.getElementById("notice");
+const picker = document.getElementById("answers-file");
+const printView = document.getElementById("print-view");
+const maxRows = 500;
+const maxAnswerLength = 30000;
+
+function node(tag, value, className) {
+  const element = document.createElement(tag);
+  if (value !== undefined) element.textContent = value;
+  if (className) element.className = className;
+  return element;
+}
+
+function blankRow(fields) {
+  return Object.fromEntries(fields.map((field) => [field.id, ""]));
+}
+
+function blankAnswers() {
+  return Object.fromEntries(sections.map((section) => [
+    section.id,
+    Array.from({ length: section.repeatable ? section.defaultRows || 1 : 1 }, () => blankRow(section.fields)),
+  ]));
+}
+
+let answers = blankAnswers();
+let unsaved = false;
+
+function say(message) {
+  notice.textContent = message;
+}
+
+function fieldControl(field, value, domId) {
+  let control;
+  if (field.type === "select") {
+    control = node("select");
+    control.append(new Option("Choose an option", ""));
+    for (const option of field.options) control.append(new Option(option, option));
+  } else if (field.type === "textarea") {
+    control = node("textarea");
+    control.rows = 3;
+    control.maxLength = maxAnswerLength;
+  } else {
+    control = node("input");
+    control.type = ["date", "month"].includes(field.type) ? field.type : "text";
+    control.maxLength = maxAnswerLength;
+    if (["number", "currency", "percent"].includes(field.type)) control.inputMode = "decimal";
+  }
+  control.id = domId;
+  control.value = value;
+  return control;
+}
+
+function renderField(section, row, index, field) {
+  const domId = [section.id, index, field.id].join("-");
+  const block = node("div", undefined, "field");
+  const label = node("label", field.unit ? field.label + " (" + field.unit + ")" : field.label);
+  label.htmlFor = domId;
+  const input = fieldControl(field, row[field.id], domId);
+  block.append(label, input);
+  if (field.help) {
+    const help = node("small", field.help);
+    help.id = domId + "-help";
+    input.setAttribute("aria-describedby", help.id);
+    block.append(help);
+  }
+  input.addEventListener("input", () => {
+    row[field.id] = input.value;
+    unsaved = true;
+  });
+  return block;
+}
+
+function action(label, run, className) {
+  const button = node("button", label, className);
+  button.type = "button";
+  button.addEventListener("click", run);
+  return button;
+}
+
+function renderSection(section) {
+  const block = node("section", undefined, "worksheet-section");
+  const heading = node("h2", section.title);
+  heading.id = section.id + "-title";
+  block.setAttribute("aria-labelledby", heading.id);
+  block.append(heading);
+  if (section.description) block.append(node("p", section.description, "hint"));
+
+  const rows = node("div", undefined, "rows");
+  const values = answers[section.id];
+  const add = action("Add row", () => {
+    if (values.length >= maxRows) return say("This section has reached its row limit. Save a copy and start a separate worksheet for additional rows.");
+    values.push(blankRow(section.fields));
+    unsaved = true;
+    const added = createRow(values.at(-1), values.length - 1);
+    rows.append(added);
+    const summary = added.querySelector("summary");
+    added.open = true;
+    summary?.focus();
+    say("Row " + values.length + " added.");
+  });
+  add.setAttribute("aria-label", "Add row to " + section.title);
+
+  function createRow(row, index) {
+    const grid = node("div", undefined, "fields");
+    for (const field of section.fields) grid.append(renderField(section, row, index, field));
+    if (!section.repeatable) return grid;
+    const details = node("details", undefined, "row");
+    details.open = index === 0;
+    const summary = node("summary", "Row " + (index + 1));
+    const remove = action("Remove row " + (index + 1), () => {
+      if (values.length === 1) return say("Keep one row in this section. Leave it blank if it doesn't apply.");
+      if (Object.values(row).some(Boolean) && !window.confirm("Remove this row and the answers entered in it?")) return;
+      values.splice(index, 1);
+      unsaved = true;
+      rows.replaceChildren(...values.map(createRow));
+      const neighbor = rows.children[Math.min(index, values.length - 1)];
+      if (neighbor) neighbor.querySelector("summary")?.focus();
+      say("Row removed from " + section.title + ".");
+    }, "small secondary");
+    details.append(summary, grid, remove);
+    return details;
+  }
+
+  rows.append(...values.map(createRow));
+  block.append(rows);
+  if (section.repeatable) block.append(add);
+  return block;
+}
+
+function render() {
+  form.replaceChildren(...sections.map(renderSection));
+}
+
+function fileDownload(content, name, mime) {
+  const url = URL.createObjectURL(new Blob([content], { type: mime }));
+  const link = node("a");
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function validCalendarValue(type, value) {
+  if (!value) return true;
+  if (type === "month") return /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(value);
+  if (type !== "date") return true;
+  if (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00.000Z");
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function importAnswers(file) {
+  if (!file) return;
+  if (file.size > 5000000) return say("This answer file is too large. Choose a saved answer file under 5 MB.");
+  return file.text().then((text) => {
+    const parsed = JSON.parse(text);
+    if (parsed?.template !== id || parsed.version !== version) {
+      throw new Error("Choose answers saved from this template and version.");
+    }
+    if (!parsed.answers || typeof parsed.answers !== "object" || Array.isArray(parsed.answers)) {
+      throw new Error("This file does not contain answers in the expected format.");
+    }
+    const result = {};
+    for (const section of sections) {
+      const rows = parsed.answers[section.id];
+      const allowedRows = section.repeatable ? maxRows : 1;
+      if (!Array.isArray(rows) || rows.length < 1 || rows.length > allowedRows) {
+        throw new Error("The saved answers contain an invalid section.");
+      }
+      result[section.id] = rows.map((row) => {
+        if (!row || typeof row !== "object" || Array.isArray(row)) {
+          throw new Error("The saved answers contain an invalid row.");
+        }
+        return Object.fromEntries(section.fields.map((field) => {
+          const value = Object.hasOwn(row, field.id) ? row[field.id] : "";
+          if (typeof value !== "string" || value.length > maxAnswerLength ||
+              (field.options && value && !field.options.includes(value)) || !validCalendarValue(field.type, value)) {
+            throw new Error("The saved answers contain an invalid value.");
+          }
+          return [field.id, value];
+        }));
+      });
+    }
+    if (unsaved && !window.confirm("Replace the answers currently on this page with this saved file?")) return;
+    answers = result;
+    unsaved = false;
+    render();
+    say("Saved answers loaded.");
+  }).catch((error) => {
+    say(error instanceof SyntaxError ? "This file is not valid JSON. Choose an answer file saved from this form." : error.message);
+  });
+}
+
+function populatedRows(section) {
+  return answers[section.id]
+    .map((row, index) => ({ row, index }))
+    .filter(({ row }) => Object.values(row).some((value) => value.trim()));
+}
+
+function escapeMarkdown(value) {
+  return value.replace(/[<>&]/g, (char) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[char])
+    .replace(/[\\`*_{}\[\]()#+.!|~]/g, "\\$&");
+}
+
+function completedMarkdown() {
+  const lines = ["# " + title, "", "Template version " + version, ""];
+  for (const section of sections) {
+    const rows = populatedRows(section);
+    if (!rows.length) continue;
+    lines.push("## " + section.title, "");
+    rows.forEach(({ row, index }) => {
+      if (section.repeatable) lines.push("### Row " + (index + 1), "");
+      for (const field of section.fields) {
+        if (!row[field.id].trim()) continue;
+        lines.push("**" + escapeMarkdown(field.label) + "**", "", escapeMarkdown(row[field.id]), "");
+      }
+    });
+  }
+  if (calculations.length) {
+    lines.push("## Calculation definitions", "",
+      ...calculations.map((item) => "- " + item.label + ". " + item.definition), "");
+  }
+  lines.push("Prepared as a planning worksheet for review.");
+  return lines.join("\n") + "\n";
+}
+
+function renderPrint() {
+  const heading = node("h1", title);
+  printView.replaceChildren(heading, node("p", "Amerind Nation LLC • Version " + version));
+  if (sections.every((section) => !populatedRows(section).length)) {
+    printView.append(node("p", "This worksheet contains no answers. Use the print-ready PDF for a blank worksheet."));
+  }
+  for (const section of sections) {
+    const rows = populatedRows(section);
+    if (!rows.length) continue;
+    const block = node("section");
+    block.append(node("h2", section.title));
+    rows.forEach(({ row, index }) => {
+      if (section.repeatable) block.append(node("h3", "Row " + (index + 1)));
+      const fields = node("dl");
+      for (const field of section.fields) {
+        if (!row[field.id].trim()) continue;
+        fields.append(node("dt", field.label), node("dd", row[field.id]));
+      }
+      block.append(fields);
+    });
+    printView.append(block);
+  }
+  if (calculations.length) {
+    printView.append(node("h2", "Calculation definitions"));
+    for (const item of calculations) printView.append(node("p", item.label + ". " + item.definition));
+  }
+}
+
+document.getElementById("save-answers").addEventListener("click", () => {
+  const saved = JSON.stringify({ template: id, version, answers }, null, 2) + "\n";
+  if (new Blob([saved]).size > 5000000) {
+    return say("This worksheet exceeds the saved-answer size limit. Remove oversized entries or export your answers as Markdown.");
+  }
+  fileDownload(saved, filename + "-answers.json", "application/json");
+  say("Answer file download requested. Keep the file in a private location.");
+});
+document.getElementById("load-answers").addEventListener("click", () => picker.click());
+picker.addEventListener("change", () => {
+  const file = picker.files[0];
+  picker.value = "";
+  importAnswers(file);
+});
+document.getElementById("export-md").addEventListener("click", () => {
+  fileDownload(completedMarkdown(), filename + "-completed.md", "text/markdown;charset=utf-8");
+  say("Markdown download requested.");
+});
+document.getElementById("print-answers").addEventListener("click", () => {
+  renderPrint();
+  window.print();
+});
+document.getElementById("reset-answers").addEventListener("click", () => {
+  if (!window.confirm("Clear the answers on this page? Previously saved files will remain on your device.")) return;
+  answers = blankAnswers();
+  render();
+  unsaved = false;
+  say("Worksheet reset.");
+});
+window.addEventListener("beforeprint", renderPrint);
+window.addEventListener("beforeunload", (event) => {
+  if (unsaved) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+{
+  "version": "1.0.0",
+  "revised": "2026-12-02",
+  "files": [
+    {
+      "templateId": "01",
+      "title": "Planning & Funding Brief",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "01_Planning_and_Funding_Brief/01_Planning_and_Funding_Brief.docx",
+      "bytes": 39500
+    },
+    {
+      "templateId": "01",
+      "title": "Planning & Funding Brief",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "01_Planning_and_Funding_Brief/01_Planning_and_Funding_Brief.pdf",
+      "bytes": 36227
+    },
+    {
+      "templateId": "01",
+      "title": "Planning & Funding Brief",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "01_Planning_and_Funding_Brief/01_Planning_and_Funding_Brief.xlsx",
+      "bytes": 7305
+    },
+    {
+      "templateId": "01",
+      "title": "Planning & Funding Brief",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "01_Planning_and_Funding_Brief/01_Planning_and_Funding_Brief.md",
+      "bytes": 3715
+    },
+    {
+      "templateId": "01",
+      "title": "Planning & Funding Brief",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "01_Planning_and_Funding_Brief/01_Planning_and_Funding_Brief.html",
+      "bytes": 22359
+    },
+    {
+      "templateId": "02",
+      "title": "Business & Ownership Profile",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "02_Business_and_Ownership_Profile/02_Business_and_Ownership_Profile.docx",
+      "bytes": 39279
+    },
+    {
+      "templateId": "02",
+      "title": "Business & Ownership Profile",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "02_Business_and_Ownership_Profile/02_Business_and_Ownership_Profile.pdf",
+      "bytes": 35769
+    },
+    {
+      "templateId": "02",
+      "title": "Business & Ownership Profile",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "02_Business_and_Ownership_Profile/02_Business_and_Ownership_Profile.xlsx",
+      "bytes": 7815
+    },
+    {
+      "templateId": "02",
+      "title": "Business & Ownership Profile",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "02_Business_and_Ownership_Profile/02_Business_and_Ownership_Profile.md",
+      "bytes": 3458
+    },
+    {
+      "templateId": "02",
+      "title": "Business & Ownership Profile",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "02_Business_and_Ownership_Profile/02_Business_and_Ownership_Profile.html",
+      "bytes": 21754
+    },
+    {
+      "templateId": "03",
+      "title": "Management Background",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "03_Management_Background/03_Management_Background.docx",
+      "bytes": 38933
+    },
+    {
+      "templateId": "03",
+      "title": "Management Background",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "03_Management_Background/03_Management_Background.pdf",
+      "bytes": 34608
+    },
+    {
+      "templateId": "03",
+      "title": "Management Background",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "03_Management_Background/03_Management_Background.xlsx",
+      "bytes": 7427
+    },
+    {
+      "templateId": "03",
+      "title": "Management Background",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "03_Management_Background/03_Management_Background.md",
+      "bytes": 2558
+    },
+    {
+      "templateId": "03",
+      "title": "Management Background",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "03_Management_Background/03_Management_Background.html",
+      "bytes": 20638
+    },
+    {
+      "templateId": "04",
+      "title": "Sources & Uses",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "04_Sources_and_Uses/04_Sources_and_Uses.docx",
+      "bytes": 39669
+    },
+    {
+      "templateId": "04",
+      "title": "Sources & Uses",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "04_Sources_and_Uses/04_Sources_and_Uses.pdf",
+      "bytes": 36453
+    },
+    {
+      "templateId": "04",
+      "title": "Sources & Uses",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "04_Sources_and_Uses/04_Sources_and_Uses.xlsx",
+      "bytes": 10553
+    },
+    {
+      "templateId": "04",
+      "title": "Sources & Uses",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "04_Sources_and_Uses/04_Sources_and_Uses.md",
+      "bytes": 4073
+    },
+    {
+      "templateId": "04",
+      "title": "Sources & Uses",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "04_Sources_and_Uses/04_Sources_and_Uses.html",
+      "bytes": 23322
+    },
+    {
+      "templateId": "05",
+      "title": "Business Debt Schedule",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "05_Business_Debt_Schedule/05_Business_Debt_Schedule.docx",
+      "bytes": 39482
+    },
+    {
+      "templateId": "05",
+      "title": "Business Debt Schedule",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "05_Business_Debt_Schedule/05_Business_Debt_Schedule.pdf",
+      "bytes": 35860
+    },
+    {
+      "templateId": "05",
+      "title": "Business Debt Schedule",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "05_Business_Debt_Schedule/05_Business_Debt_Schedule.xlsx",
+      "bytes": 10601
+    },
+    {
+      "templateId": "05",
+      "title": "Business Debt Schedule",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "05_Business_Debt_Schedule/05_Business_Debt_Schedule.md",
+      "bytes": 3645
+    },
+    {
+      "templateId": "05",
+      "title": "Business Debt Schedule",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "05_Business_Debt_Schedule/05_Business_Debt_Schedule.html",
+      "bytes": 22493
+    },
+    {
+      "templateId": "06",
+      "title": "Assets & Collateral",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "06_Assets_and_Collateral/06_Assets_and_Collateral.docx",
+      "bytes": 39246
+    },
+    {
+      "templateId": "06",
+      "title": "Assets & Collateral",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "06_Assets_and_Collateral/06_Assets_and_Collateral.pdf",
+      "bytes": 35438
+    },
+    {
+      "templateId": "06",
+      "title": "Assets & Collateral",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "06_Assets_and_Collateral/06_Assets_and_Collateral.xlsx",
+      "bytes": 8099
+    },
+    {
+      "templateId": "06",
+      "title": "Assets & Collateral",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "06_Assets_and_Collateral/06_Assets_and_Collateral.md",
+      "bytes": 3227
+    },
+    {
+      "templateId": "06",
+      "title": "Assets & Collateral",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "06_Assets_and_Collateral/06_Assets_and_Collateral.html",
+      "bytes": 21680
+    },
+    {
+      "templateId": "07",
+      "title": "Financial Projections",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "07_Financial_Projections/07_Financial_Projections.docx",
+      "bytes": 41664
+    },
+    {
+      "templateId": "07",
+      "title": "Financial Projections",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "07_Financial_Projections/07_Financial_Projections.pdf",
+      "bytes": 46034
+    },
+    {
+      "templateId": "07",
+      "title": "Financial Projections",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "07_Financial_Projections/07_Financial_Projections.xlsx",
+      "bytes": 13325
+    },
+    {
+      "templateId": "07",
+      "title": "Financial Projections",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "07_Financial_Projections/07_Financial_Projections.md",
+      "bytes": 7741
+    },
+    {
+      "templateId": "07",
+      "title": "Financial Projections",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "07_Financial_Projections/07_Financial_Projections.html",
+      "bytes": 27381
+    },
+    {
+      "templateId": "08",
+      "title": "Personal Financial Statement",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "08_Personal_Financial_Statement/08_Personal_Financial_Statement.docx",
+      "bytes": 39736
+    },
+    {
+      "templateId": "08",
+      "title": "Personal Financial Statement",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "08_Personal_Financial_Statement/08_Personal_Financial_Statement.pdf",
+      "bytes": 36882
+    },
+    {
+      "templateId": "08",
+      "title": "Personal Financial Statement",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "08_Personal_Financial_Statement/08_Personal_Financial_Statement.xlsx",
+      "bytes": 11282
+    },
+    {
+      "templateId": "08",
+      "title": "Personal Financial Statement",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "08_Personal_Financial_Statement/08_Personal_Financial_Statement.md",
+      "bytes": 4653
+    },
+    {
+      "templateId": "08",
+      "title": "Personal Financial Statement",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "08_Personal_Financial_Statement/08_Personal_Financial_Statement.html",
+      "bytes": 24327
+    },
+    {
+      "templateId": "09",
+      "title": "Business Contacts & References",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "09_Business_Contacts_and_References/09_Business_Contacts_and_References.docx",
+      "bytes": 38695
+    },
+    {
+      "templateId": "09",
+      "title": "Business Contacts & References",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "09_Business_Contacts_and_References/09_Business_Contacts_and_References.pdf",
+      "bytes": 34174
+    },
+    {
+      "templateId": "09",
+      "title": "Business Contacts & References",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "09_Business_Contacts_and_References/09_Business_Contacts_and_References.xlsx",
+      "bytes": 6294
+    },
+    {
+      "templateId": "09",
+      "title": "Business Contacts & References",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "09_Business_Contacts_and_References/09_Business_Contacts_and_References.md",
+      "bytes": 1977
+    },
+    {
+      "templateId": "09",
+      "title": "Business Contacts & References",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "09_Business_Contacts_and_References/09_Business_Contacts_and_References.html",
+      "bytes": 19806
+    },
+    {
+      "templateId": "10",
+      "title": "Loan Preparation Checklist",
+      "format": "docx",
+      "version": "1.0.0",
+      "path": "10_Loan_Preparation_Checklist/10_Loan_Preparation_Checklist.docx",
+      "bytes": 39723
+    },
+    {
+      "templateId": "10",
+      "title": "Loan Preparation Checklist",
+      "format": "pdf",
+      "version": "1.0.0",
+      "path": "10_Loan_Preparation_Checklist/10_Loan_Preparation_Checklist.pdf",
+      "bytes": 36602
+    },
+    {
+      "templateId": "10",
+      "title": "Loan Preparation Checklist",
+      "format": "xlsx",
+      "version": "1.0.0",
+      "path": "10_Loan_Preparation_Checklist/10_Loan_Preparation_Checklist.xlsx",
+      "bytes": 7737
+    },
+    {
+      "templateId": "10",
+      "title": "Loan Preparation Checklist",
+      "format": "md",
+      "version": "1.0.0",
+      "path": "10_Loan_Preparation_Checklist/10_Loan_Preparation_Checklist.md",
+      "bytes": 4280
+    },
+    {
+      "templateId": "10",
+      "title": "Loan Preparation Checklist",
+      "format": "html",
+      "version": "1.0.0",
+      "path": "10_Loan_Preparation_Checklist/10_Loan_Preparation_Checklist.html",
+      "bytes": 22836
+    }
+  ],
+  "zip": {
+    "filename": "AN_Free_Borrower_Template_Pack.zip",
+    "bytes": 873744
+  }
+}

@@ -1,127 +1,61 @@
-import {
-  EcosystemCard,
-  FinalCTA,
-  ProofHero,
-  ProcessStep,
-  ProofCard,
-  SectionHeader,
-  SectorCard,
-  ServiceCard,
-} from "@/components/Marketing";
-import { ecosystem, processSteps, projectLocations, proofPoints, sectors, services } from "@/lib/siteContent";
+import Image from "next/image";
+import Link from "next/link";
+import PlanningCatalog from "@/components/planning-demo/PlanningCatalog";
+import { primaryCta, proposalHref } from "@/lib/siteContent";
+
+export const metadata = { alternates: { canonical: "/" } };
+
+const stages = [
+  { name: "Listen", body: "Tell us what matters to your leadership, what is already underway, and which decisions are coming up." },
+  { name: "Map", body: "Together we identify the systems, records, people, and agreements behind each area you choose." },
+  { name: "Plan", body: "You receive a written plan showing your options, who can act, and what to do first. You decide what happens next." },
+];
 
 export default function Home() {
   return (
-    <>
-      <ProofHero />
-
-      <section className="px-5 py-20 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="What We Do"
-            title="From funding opportunity to delivery-ready project."
-            description="Amerind Nation combines application discipline, project structuring, partner coordination, and post-award implementation support."
-          />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <ServiceCard key={service.title} service={service} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white px-5 py-20 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Sectors"
-            title="Infrastructure work for communities and owners with real delivery constraints."
-            description="Amerind Nation is built for projects where eligibility, site readiness, partner roles, and compliance language need to be aligned early."
-          />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {sectors.map((sector) => (
-              <SectorCard key={sector.title} sector={sector} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 py-20 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Featured Work"
-            title="Proof points across awards, applications, coalitions, and program offerings."
-            description="Amerind Nation communicates funding status clearly, distinguishing contract-signed awards, anticipated awards, submitted coalition work, and active service offerings."
-          />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {proofPoints.map((item) => (
-              <ProofCard key={item.title} item={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white px-5 py-20 md:px-8">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <SectionHeader
-            eyebrow="Project Geography"
-            title="Place-based work across Tribal, rural, and public-benefit infrastructure."
-            description="Amerind's work is tied to sites, regions, owners, utilities, and local implementation realities. Geography is part of the delivery strategy."
-          />
-          <div className="rounded-lg border border-[#d9c49a] bg-[#fbf7ed] p-6">
-            <div className="relative min-h-[360px] overflow-hidden rounded-md border border-[#e1dacb] bg-[#18352d] p-6 text-white">
-              <div className="absolute inset-0 opacity-20">
-                <div className="h-full w-full bg-[radial-gradient(circle_at_20%_30%,#d4b476_0_2px,transparent_3px),radial-gradient(circle_at_68%_52%,#d4b476_0_2px,transparent_3px),linear-gradient(120deg,transparent_0_28%,rgba(212,180,118,.35)_28%_29%,transparent_29%_100%)] bg-[size:120px_120px,140px_140px,100%_100%]" />
-              </div>
-              <p className="mono-eyebrow relative text-xs font-bold uppercase tracking-[0.2em] text-[#d4b476]">
-                Delivery Map
-              </p>
-              <div className="relative mt-8 grid gap-4">
-                {projectLocations.map((location) => (
-                  <div key={location.place} className="rounded-md border border-white/15 bg-white/8 p-4 backdrop-blur-sm">
-                    <p className="text-xl font-semibold">{location.place}</p>
-                    <p className="mt-2 text-sm leading-6 text-[#f1eadc]">{location.project}</p>
-                    <p className="mono-eyebrow mt-3 text-xs font-bold uppercase tracking-[0.16em] text-[#d4b476]">
-                      {location.status}
-                    </p>
-                  </div>
-                ))}
-              </div>
+    <div className="pd-home">
+      <section className="pd-hero" aria-labelledby="pd-home-title">
+        <div className="pd-wrap pd-hero-grid">
+          <div className="pd-hero-copy">
+            <h1 id="pd-home-title">A written plan for the work ahead.</h1>
+            <p>Amerind Nation is a Native-owned planning firm. Choose the areas that matter to your government or organization. We map what’s in place, identify who makes the decisions, and write a plan you can act on.</p>
+            <div className="pd-actions">
+              <Link className="pd-button" href={proposalHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
+              <Link className="pd-button pd-button-white" href="/funding-readiness">Funding Readiness <span aria-hidden="true">→</span></Link>
             </div>
           </div>
+          <figure className="pd-hero-figure">
+            <div className="pd-hero-image">
+              <Image src="/solarFarm.jpeg" alt="An illustration of solar panels and wind turbines across open fields at sunrise." fill priority sizes="(max-width: 760px) 100vw, 46vw" />
+            </div>
+            <figcaption><span>Energy planning</span>Which systems need to stay running during an outage?</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="bg-[#fbf7ed] px-5 py-20 md:px-8">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <SectionHeader
-            eyebrow="How Amerind Nation Works"
-            title="A practical path from idea to accountable implementation."
-            description="The work starts with fit and moves toward a structured project package that funders, owners, utilities, vendors, and administrators can act on."
-          />
-          <div className="space-y-5">
-            {processSteps.map((step, index) => (
-              <ProcessStep key={step.title} step={step} index={index} />
-            ))}
+      <PlanningCatalog />
+
+      <section className="pd-method" id="method" aria-labelledby="pd-method-title">
+        <div className="pd-wrap">
+          <h2 id="pd-method-title">How planning works</h2>
+          <ol>{stages.map(({ name, body }) => <li key={name}><h3>{name}</h3><p>{body}</p></li>)}</ol>
+          <div className="pd-example">
+            <div><p className="pd-label">Illustrative plan excerpt</p><h3>Backup power for public buildings</h3></div>
+            <dl>
+              <div><dt>What exists</dt><dd>The town uses its community center as a shelter during outages. Its emergency power capacity is undocumented.</dd></div>
+              <div><dt>Who decides</dt><dd>Facilities staff assess the equipment. The town council approves capital spending.</dd></div>
+              <div><dt>First step</dt><dd>List the loads the shelter needs, then compare that list with the equipment already on site.</dd></div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <section className="bg-white px-5 py-20 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Ecosystem"
-            title="A focused platform, with sub-brands kept honest."
-            description="Amerind Nation is the parent strategic funding and project-delivery company. Related initiatives are organized by status so clients can quickly understand what is active, in development, or part of a broader track."
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {ecosystem.map((item) => (
-              <EcosystemCard key={item.name} item={item} />
-            ))}
-          </div>
+      <section className="pd-fees" id="fees" aria-labelledby="pd-fees-title">
+        <div className="pd-wrap pd-fees-row">
+          <div><h2 id="pd-fees-title">See the scope and fees.</h2><p>Choose your areas to see the scope, the installment at signing, and the balance on delivery. Download a sample proposal to review with your team.</p><p className="pd-fees-note">No grant award or savings is promised. All terms are confirmed in writing.</p></div>
+          <Link className="pd-button pd-button-light" href={proposalHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
         </div>
       </section>
-
-      <FinalCTA />
-    </>
+    </div>
   );
 }

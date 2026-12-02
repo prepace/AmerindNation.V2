@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Personal Financial Statement | Amerind Nation</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #25332b;
+  --green: #1d4a42;
+  --line: #c8c9bb;
+  --paper: #fbfaf6;
+  --muted: #4b5d50;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 58rem; padding: 1.25rem max(1rem, 4vw) 3rem; }
+header { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; color: var(--green); line-height: 1.15; }
+h1 { margin: .75rem 0; font-size: clamp(2rem, 6vw, 3.4rem); }
+h2 { margin-top: 0; font-size: 1.65rem; }
+p, ul { margin-block: .5rem 1rem; }
+a { color: var(--green); text-underline-offset: .2em; }
+.brand, .hint, small { color: var(--muted); }
+.instructions { margin: 1.25rem 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+button { cursor: pointer; font: inherit; font-weight: 600; border: 1px solid var(--green); border-radius: .2rem; padding: .55rem .85rem; min-height: 2.75rem; color: white; background: var(--green); }
+button:hover { background: #12382e; }
+button.secondary { color: var(--green); background: var(--paper); }
+button.secondary:hover { background: #e3ece5; }
+button.small { margin-inline: .8rem; margin-bottom: .75rem; }
+:focus-visible { outline: 3px solid #9b6a22; outline-offset: 3px; }
+#notice { min-height: 1.5em; color: var(--green); font-weight: 600; }
+.worksheet-section { margin-block: 1rem; padding: 1.1rem; border: 1px solid var(--line); background: white; }
+.row { border: 1px solid var(--line); margin-bottom: .65rem; }
+.row summary { background: #eef1e9; font-weight: 600; padding: .65rem .85rem; cursor: pointer; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.row .fields { padding: .85rem; }
+.field { display: grid; align-content: start; gap: .25rem; }
+.field:has(textarea) { grid-column: 1 / -1; }
+label { font-weight: 600; }
+input, textarea, select { font: inherit; color: var(--ink); width: 100%; min-height: 2.75rem; border: 1px solid #79877a; border-radius: .2rem; padding: .5rem; background: white; }
+textarea { resize: vertical; }
+#calculations { padding: 1.1rem; background: #edf1ea; }
+footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+#print-view { display: none; }
+@page { margin: 16mm; }
+@media print {
+  :root { color: #111; background: white; font-size: 11pt; }
+  body { max-width: none; padding: 0; }
+  #screen-view { display: none; }
+  #print-view { display: block; }
+  #print-view :is(h1, h2, h3, dt) { break-after: avoid; }
+  #print-view h1 { font-size: 24pt; }
+  #print-view h2 { margin-top: 1rem; font-size: 16pt; }
+  #print-view dt { font-weight: 600; }
+  #print-view dd { margin: 0 0 .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body>
+  <div id="screen-view">
+    <header>
+      <p class="brand">Amerind Nation LLC · Version 1.0.0 · Revised 2026-12-02</p>
+      <h1>Personal Financial Statement</h1>
+      <p>Summarize personal assets, liabilities, income, expenses, and contingent obligations.</p>
+    </header>
+    <main>
+      <div class="instructions">
+        <h2>Before you start</h2>
+        <ul>
+          <li>Complete this preparation worksheet only when relevant to your financing path. Confirm who must provide a statement and whether the lender requires its own form.</li>
+          <li>Use a consistent statement date, reporting currency, and ownership basis. Identify jointly held interests and record how values were allocated.</li>
+          <li>Leave out identity and full financial account numbers. Keep the completed worksheet private.</li>
+          <li>Use XLSX for automatic totals. Other formats provide calculation definitions for manual totals.</li>
+          <li>Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize.</li>
+        </ul>
+        <p>Leave unknown values blank and explain gaps in the relevant notes. Use zero only when you know it is correct.</p>
+        <p>This form works on your device. It does not send your answers to Amerind Nation. Use Save My Answers to keep a copy and Load Saved Answers to continue later. Your saved answers are an ordinary file. Keep them in a private location. Closing the page without saving may lose your work.</p>
+      </div>
+      <div class="controls" aria-label="Worksheet actions">
+        <button type="button" id="save-answers">Save My Answers (.json)</button>
+        <button type="button" class="secondary" id="load-answers">Load Saved Answers</button>
+        <button type="button" class="secondary" id="export-md">Download Completed Markdown</button>
+        <button type="button" class="secondary" id="print-answers">Print / Save as PDF</button>
+        <button type="button" class="secondary" id="reset-answers">Reset answers</button>
+        <input type="file" accept="application/json,.json" id="answers-file" hidden>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <noscript><p>Enable JavaScript to use this offline worksheet, or use the editable DOCX, spreadsheet, or print-ready PDF.</p></noscript>
+      <div id="worksheet"></div>
+      <section id="calculations">
+      <h2>Calculation definitions</h2>
+      <p>Calculate these totals manually here or use the spreadsheet version.</p>
+      <ul><li><strong>Total assets</strong> Add values on the reported ownership basis.</li><li><strong>Total liabilities</strong> Add current outstanding balances. Show contingent exposure separately unless already included and disclosed.</li><li><strong>Net worth</strong> Subtract total liabilities from total assets. Mark the result incomplete when a relevant amount is unknown.</li><li><strong>Annual income less expenses</strong> Subtract annual expenses from annual income for the same period.</li></ul>
+    </section>
+    </main>
+    <footer>
+      <p>Need help preparing your documents? <a rel="noreferrer" href="https://www.amerindnation.com/document-preparation-consultation?template=08">Help Me Fill These Out</a></p>
+    </footer>
+  </div>
+  <main id="print-view" aria-label="Printable answers"></main>
+  <script type="application/json" id="definition">{"id": "08", "title": "Personal Financial Statement", "filename": "08_Personal_Financial_Statement", "description": "Summarize personal assets, liabilities, income, expenses, and contingent obligations.", "audience": "People asked by the selected lender to organize relevant personal financial information.", "instructions": ["Complete this preparation worksheet only when relevant to your financing path. Confirm who must provide a statement and whether the lender requires its own form.", "Use a consistent statement date, reporting currency, and ownership basis. Identify jointly held interests and record how values were allocated.", "Leave out identity and full financial account numbers. Keep the completed worksheet private.", "Use XLSX for automatic totals. Other formats provide calculation definitions for manual totals.", "Keep completed copies in a private location. Share them only through an approved process with a recipient you authorize."], "sections": [{"id": "statement_context", "title": "Statement context", "description": "Identify the person or ownership basis covered by the statement.", "repeatable": false, "fields": [{"id": "statement_name", "label": "Statement prepared for", "type": "text", "help": "Use a name or an internal reference appropriate to the intended recipient."}, {"id": "as_of", "label": "As-of date", "type": "date", "help": "Date the information is current through."}, {"id": "currency", "label": "Reporting currency", "type": "text", "help": "Use one three-letter currency code, such as USD, consistently. Label any conversions and record their basis."}, {"id": "statement_basis", "label": "Ownership and statement basis", "type": "textarea", "help": "Identify individual or jointly held interests where relevant, and explain any different valuation dates."}]}, {"id": "personal_assets", "title": "Personal assets", "description": "Enter one relevant asset or group per row. Values should reflect the reported ownership interest.", "repeatable": true, "fields": [{"id": "personal_asset", "label": "Asset or category", "type": "text", "help": "For example, cash, investments, real estate, or another asset."}, {"id": "personal_asset_interest", "label": "Interest or ownership basis", "type": "text", "help": "Describe owned share or the basis for including the asset."}, {"id": "personal_asset_value", "label": "Value of reported interest", "type": "currency", "help": "Report value as of the statement date or explain the date difference.", "unit": "Reporting currency", "required": true}, {"id": "personal_asset_source", "label": "Source and valuation date", "type": "textarea", "help": "Describe how the asset was valued and any uncertainty."}], "defaultRows": 5}, {"id": "personal_liabilities", "title": "Personal liabilities", "description": "Report outstanding amounts once. List contingent obligations separately below.", "repeatable": true, "fields": [{"id": "personal_liability", "label": "Liability or category", "type": "text", "help": "For example, mortgage, installment debt, tax due, or another obligation."}, {"id": "personal_liability_balance", "label": "Outstanding balance", "type": "currency", "help": "Record the amount attributable to the reporting person or ownership basis.", "unit": "Reporting currency", "required": true}, {"id": "personal_liability_payment", "label": "Regular payment amount", "type": "currency", "help": "Identify payment frequency and exceptions in the notes.", "unit": "Reporting currency"}, {"id": "personal_liability_source", "label": "Frequency, source, and notes", "type": "textarea", "help": "Identify the scheduled payment frequency and the record that supports the balance."}], "defaultRows": 5}, {"id": "income_and_expenses", "title": "Income and expenses", "description": "Show income and expenses for the same annual period and explain the reporting basis.", "repeatable": false, "fields": [{"id": "personal_annual_period", "label": "Annual reporting period", "type": "text", "help": "For example, year ended December 31 or next 12 months projected."}, {"id": "annual_income", "label": "Annual income", "type": "currency", "help": "Use a consistent basis and describe source categories and how amounts are estimated.", "unit": "Reporting currency", "period": "Annual", "required": true}, {"id": "annual_expenses", "label": "Annual expenses", "type": "currency", "help": "State what expenses include and whether debt repayments and taxes are included.", "unit": "Reporting currency", "period": "Annual", "required": true}, {"id": "personal_income_notes", "label": "Basis and source records", "type": "textarea", "help": "Distinguish historical amounts from estimates. Identify exceptional amounts or uncertain timing."}]}, {"id": "contingent_obligations", "title": "Contingent obligations", "description": "Show guarantees and possible obligations separately from current liabilities unless your reporting basis requires another treatment.", "repeatable": true, "fields": [{"id": "contingent_obligation", "label": "Potential obligation", "type": "text", "help": "Describe the guarantee or other possible obligation and who owes it."}, {"id": "contingent_amount", "label": "Potential amount", "type": "currency", "help": "Record the estimated exposure if known.", "unit": "Reporting currency"}, {"id": "contingent_status", "label": "Trigger, timing, and status", "type": "textarea", "help": "Summarize the event that would make it payable, current status, and whether any amount is already in liabilities."}], "defaultRows": 3}], "calculations": [{"id": "personal_asset_total", "label": "Total assets", "definition": "Add values on the reported ownership basis."}, {"id": "personal_liabilities_total", "label": "Total liabilities", "definition": "Add current outstanding balances. Show contingent exposure separately unless already included and disclosed."}, {"id": "net_worth", "label": "Net worth", "definition": "Subtract total liabilities from total assets. Mark the result incomplete when a relevant amount is unknown."}, {"id": "annual_surplus", "label": "Annual income less expenses", "definition": "Subtract annual expenses from annual income for the same period."}], "version": "1.0.0"}</script>
+  <script>"use strict";
+
+const definition = JSON.parse(document.getElementById("definition").textContent);
+const { id, filename, title, version, sections, calculations = [] } = definition;
+const form = document.getElementById("worksheet");
+const notice = document.getElementById("notice");
+const picker = document.getElementById("answers-file");
+const printView = document.getElementById("print-view");
+const maxRows = 500;
+const maxAnswerLength = 30000;
+
+function node(tag, value, className) {
+  const element = document.createElement(tag);
+  if (value !== undefined) element.textContent = value;
+  if (className) element.className = className;
+  return element;
+}
+
+function blankRow(fields) {
+  return Object.fromEntries(fields.map((field) => [field.id, ""]));
+}
+
+function blankAnswers() {
+  return Object.fromEntries(sections.map((section) => [
+    section.id,
+    Array.from({ length: section.repeatable ? section.defaultRows || 1 : 1 }, () => blankRow(section.fields)),
+  ]));
+}
+
+let answers = blankAnswers();
+let unsaved = false;
+
+function say(message) {
+  notice.textContent = message;
+}
+
+function fieldControl(field, value, domId) {
+  let control;
+  if (field.type === "select") {
+    control = node("select");
+    control.append(new Option("Choose an option", ""));
+    for (const option of field.options) control.append(new Option(option, option));
+  } else if (field.type === "textarea") {
+    control = node("textarea");
+    control.rows = 3;
+    control.maxLength = maxAnswerLength;
+  } else {
+    control = node("input");
+    control.type = ["date", "month"].includes(field.type) ? field.type : "text";
+    control.maxLength = maxAnswerLength;
+    if (["number", "currency", "percent"].includes(field.type)) control.inputMode = "decimal";
+  }
+  control.id = domId;
+  control.value = value;
+  return control;
+}
+
+function renderField(section, row, index, field) {
+  const domId = [section.id, index, field.id].join("-");
+  const block = node("div", undefined, "field");
+  const label = node("label", field.unit ? field.label + " (" + field.unit + ")" : field.label);
+  label.htmlFor = domId;
+  const input = fieldControl(field, row[field.id], domId);
+  block.append(label, input);
+  if (field.help) {
+    const help = node("small", field.help);
+    help.id = domId + "-help";
+    input.setAttribute("aria-describedby", help.id);
+    block.append(help);
+  }
+  input.addEventListener("input", () => {
+    row[field.id] = input.value;
+    unsaved = true;
+  });
+  return block;
+}
+
+function action(label, run, className) {
+  const button = node("button", label, className);
+  button.type = "button";
+  button.addEventListener("click", run);
+  return button;
+}
+
+function renderSection(section) {
+  const block = node("section", undefined, "worksheet-section");
+  const heading = node("h2", section.title);
+  heading.id = section.id + "-title";
+  block.setAttribute("aria-labelledby", heading.id);
+  block.append(heading);
+  if (section.description) block.append(node("p", section.description, "hint"));
+
+  const rows = node("div", undefined, "rows");
+  const values = answers[section.id];
+  const add = action("Add row", () => {
+    if (values.length >= maxRows) return say("This section has reached its row limit. Save a copy and start a separate worksheet for additional rows.");
+    values.push(blankRow(section.fields));
+    unsaved = true;
+    const added = createRow(values.at(-1), values.length - 1);
+    rows.append(added);
+    const summary = added.querySelector("summary");
+    added.open = true;
+    summary?.focus();
+    say("Row " + values.length + " added.");
+  });
+  add.setAttribute("aria-label", "Add row to " + section.title);
+
+  function createRow(row, index) {
+    const grid = node("div", undefined, "fields");
+    for (const field of section.fields) grid.append(renderField(section, row, index, field));
+    if (!section.repeatable) return grid;
+    const details = node("details", undefined, "row");
+    details.open = index === 0;
+    const summary = node("summary", "Row " + (index + 1));
+    const remove = action("Remove row " + (index + 1), () => {
+      if (values.length === 1) return say("Keep one row in this section. Leave it blank if it doesn't apply.");
+      if (Object.values(row).some(Boolean) && !window.confirm("Remove this row and the answers entered in it?")) return;
+      values.splice(index, 1);
+      unsaved = true;
+      rows.replaceChildren(...values.map(createRow));
+      const neighbor = rows.children[Math.min(index, values.length - 1)];
+      if (neighbor) neighbor.querySelector("summary")?.focus();
+      say("Row removed from " + section.title + ".");
+    }, "small secondary");
+    details.append(summary, grid, remove);
+    return details;
+  }
+
+  rows.append(...values.map(createRow));
+  block.append(rows);
+  if (section.repeatable) block.append(add);
+  return block;
+}
+
+function render() {
+  form.replaceChildren(...sections.map(renderSection));
+}
+
+function fileDownload(content, name, mime) {
+  const url = URL.createObjectURL(new Blob([content], { type: mime }));
+  const link = node("a");
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function validCalendarValue(type, value) {
+  if (!value) return true;
+  if (type === "month") return /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(value);
+  if (type !== "date") return true;
+  if (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00.000Z");
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function importAnswers(file) {
+  if (!file) return;
+  if (file.size > 5000000) return say("This answer file is too large. Choose a saved answer file under 5 MB.");
+  return file.text().then((text) => {
+    const parsed = JSON.parse(text);
+    if (parsed?.template !== id || parsed.version !== version) {
+      throw new Error("Choose answers saved from this template and version.");
+    }
+    if (!parsed.answers || typeof parsed.answers !== "object" || Array.isArray(parsed.answers)) {
+      throw new Error("This file does not contain answers in the expected format.");
+    }
+    const result = {};
+    for (const section of sections) {
+      const rows = parsed.answers[section.id];
+      const allowedRows = section.repeatable ? maxRows : 1;
+      if (!Array.isArray(rows) || rows.length < 1 || rows.length > allowedRows) {
+        throw new Error("The saved answers contain an invalid section.");
+      }
+      result[section.id] = rows.map((row) => {
+        if (!row || typeof row !== "object" || Array.isArray(row)) {
+          throw new Error("The saved answers contain an invalid row.");
+        }
+        return Object.fromEntries(section.fields.map((field) => {
+          const value = Object.hasOwn(row, field.id) ? row[field.id] : "";
+          if (typeof value !== "string" || value.length > maxAnswerLength ||
+              (field.options && value && !field.options.includes(value)) || !validCalendarValue(field.type, value)) {
+            throw new Error("The saved answers contain an invalid value.");
+          }
+          return [field.id, value];
+        }));
+      });
+    }
+    if (unsaved && !window.confirm("Replace the answers currently on this page with this saved file?")) return;
+    answers = result;
+    unsaved = false;
+    render();
+    say("Saved answers loaded.");
+  }).catch((error) => {
+    say(error instanceof SyntaxError ? "This file is not valid JSON. Choose an answer file saved from this form." : error.message);
+  });
+}
+
+function populatedRows(section) {
+  return answers[section.id]
+    .map((row, index) => ({ row, index }))
+    .filter(({ row }) => Object.values(row).some((value) => value.trim()));
+}
+
+function escapeMarkdown(value) {
+  return value.replace(/[<>&]/g, (char) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[char])
+    .replace(/[\\`*_{}\[\]()#+.!|~]/g, "\\$&");
+}
+
+function completedMarkdown() {
+  const lines = ["# " + title, "", "Template version " + version, ""];
+  for (const section of sections) {
+    const rows = populatedRows(section);
+    if (!rows.length) continue;
+    lines.push("## " + section.title, "");
+    rows.forEach(({ row, index }) => {
+      if (section.repeatable) lines.push("### Row " + (index + 1), "");
+      for (const field of section.fields) {
+        if (!row[field.id].trim()) continue;
+        lines.push("**" + escapeMarkdown(field.label) + "**", "", escapeMarkdown(row[field.id]), "");
+      }
+    });
+  }
+  if (calculations.length) {
+    lines.push("## Calculation definitions", "",
+      ...calculations.map((item) => "- " + item.label + ". " + item.definition), "");
+  }
+  lines.push("Prepared as a planning worksheet for review.");
+  return lines.join("\n") + "\n";
+}
+
+function renderPrint() {
+  const heading = node("h1", title);
+  printView.replaceChildren(heading, node("p", "Amerind Nation LLC • Version " + version));
+  if (sections.every((section) => !populatedRows(section).length)) {
+    printView.append(node("p", "This worksheet contains no answers. Use the print-ready PDF for a blank worksheet."));
+  }
+  for (const section of sections) {
+    const rows = populatedRows(section);
+    if (!rows.length) continue;
+    const block = node("section");
+    block.append(node("h2", section.title));
+    rows.forEach(({ row, index }) => {
+      if (section.repeatable) block.append(node("h3", "Row " + (index + 1)));
+      const fields = node("dl");
+      for (const field of section.fields) {
+        if (!row[field.id].trim()) continue;
+        fields.append(node("dt", field.label), node("dd", row[field.id]));
+      }
+      block.append(fields);
+    });
+    printView.append(block);
+  }
+  if (calculations.length) {
+    printView.append(node("h2", "Calculation definitions"));
+    for (const item of calculations) printView.append(node("p", item.label + ". " + item.definition));
+  }
+}
+
+document.getElementById("save-answers").addEventListener("click", () => {
+  const saved = JSON.stringify({ template: id, version, answers }, null, 2) + "\n";
+  if (new Blob([saved]).size > 5000000) {
+    return say("This worksheet exceeds the saved-answer size limit. Remove oversized entries or export your answers as Markdown.");
+  }
+  fileDownload(saved, filename + "-answers.json", "application/json");
+  say("Answer file download requested. Keep the file in a private location.");
+});
+document.getElementById("load-answers").addEventListener("click", () => picker.click());
+picker.addEventListener("change", () => {
+  const file = picker.files[0];
+  picker.value = "";
+  importAnswers(file);
+});
+document.getElementById("export-md").addEventListener("click", () => {
+  fileDownload(completedMarkdown(), filename + "-completed.md", "text/markdown;charset=utf-8");
+  say("Markdown download requested.");
+});
+document.getElementById("print-answers").addEventListener("click", () => {
+  renderPrint();
+  window.print();
+});
+document.getElementById("reset-answers").addEventListener("click", () => {
+  if (!window.confirm("Clear the answers on this page? Previously saved files will remain on your device.")) return;
+  answers = blankAnswers();
+  render();
+  unsaved = false;
+  say("Worksheet reset.");
+});
+window.addEventListener("beforeprint", renderPrint);
+window.addEventListener("beforeunload", (event) => {
+  if (unsaved) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
+
+render();
+</script>
+</body>
+</html>
