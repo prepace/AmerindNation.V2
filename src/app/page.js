@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import PlanningCatalog from "@/components/planning-demo/PlanningCatalog";
 import { primaryCta, proposalHref } from "@/lib/siteContent";
@@ -20,15 +19,21 @@ export default function Home() {
             <h1 id="pd-home-title">A written plan for the work ahead.</h1>
             <p>Amerind Nation is a Native-owned planning firm. Choose the areas that matter to your government or organization. We map what’s in place, identify who makes the decisions, and write a plan you can act on.</p>
             <div className="pd-actions">
-              <Link className="pd-button" href={proposalHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
-              <Link className="pd-button pd-button-white" href="/funding-readiness">Funding Readiness <span aria-hidden="true">→</span></Link>
+              <Link className="pd-button pd-button-light" href={proposalHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
+              <Link className="pd-text-link" href="/funding-readiness">Funding Readiness <span aria-hidden="true">→</span></Link>
             </div>
           </div>
-          <figure className="pd-hero-figure">
-            <div className="pd-hero-image">
-              <Image src="/solarFarm.jpeg" alt="An illustration of solar panels and wind turbines across open fields at sunrise." fill priority sizes="(max-width: 760px) 100vw, 46vw" />
+          <figure className="pd-hero-figure pd-sheet-stack">
+            <div className="pd-sheet">
+              <figcaption className="pd-sheet-head"><span>Illustrative plan excerpt</span><span>Energy planning</span></figcaption>
+              <h2 className="pd-sheet-title">Backup power for public buildings</h2>
+              <p className="pd-sheet-question">Which systems need to stay running during an outage?</p>
+              <dl>
+                <div><dt>What exists</dt><dd>The town uses its community center as a shelter during outages. Its emergency power capacity is undocumented.</dd></div>
+                <div><dt>Who decides</dt><dd>Facilities staff assess the equipment. The town council approves capital spending.</dd></div>
+                <div><dt>First step</dt><dd><mark>List the loads the shelter needs</mark>, then compare that list with the equipment already on site.</dd></div>
+              </dl>
             </div>
-            <figcaption><span>Energy planning</span>Which systems need to stay running during an outage?</figcaption>
           </figure>
         </div>
       </section>
@@ -39,14 +44,6 @@ export default function Home() {
         <div className="pd-wrap">
           <h2 id="pd-method-title">How planning works</h2>
           <ol>{stages.map(({ name, body }) => <li key={name}><h3>{name}</h3><p>{body}</p></li>)}</ol>
-          <div className="pd-example">
-            <div><p className="pd-label">Illustrative plan excerpt</p><h3>Backup power for public buildings</h3></div>
-            <dl>
-              <div><dt>What exists</dt><dd>The town uses its community center as a shelter during outages. Its emergency power capacity is undocumented.</dd></div>
-              <div><dt>Who decides</dt><dd>Facilities staff assess the equipment. The town council approves capital spending.</dd></div>
-              <div><dt>First step</dt><dd>List the loads the shelter needs, then compare that list with the equipment already on site.</dd></div>
-            </dl>
-          </div>
         </div>
       </section>
 

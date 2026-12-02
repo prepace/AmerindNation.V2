@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import FundingChecklist from "@/components/funding/FundingChecklist";
+import FundingJump from "@/components/funding/FundingJump";
 import FundingLibrary from "@/components/funding/FundingLibrary";
 import TransactionSupplements from "@/components/funding/TransactionSupplements";
 import { AssessmentLink, FundingFaq, FundingHandoff } from "@/components/funding/FundingSections";
-import { channels, guideQuestions, preparationGroups } from "@/components/funding/guide-content";
+import { channels, guideQuestions, phases, preparationGroups } from "@/components/funding/guide-content";
 import "@/components/funding/funding.css";
 
 export const metadata = {
@@ -56,10 +56,11 @@ function LendingComparison() {
         </table>
         <div className="funding-matrix-mobile">
           <h3>Recommended preparation across all four paths</h3>
-          <p>{channels.join(" · ")}</p>
-          {preparationGroups.map(({ label, items }) => (
-            <div key={label}>
-              <h4>{label}</h4>
+          <ul className="funding-chips">{channels.map((channel) => <li key={channel}>{channel}</li>)}</ul>
+          {preparationGroups.map(({ label, detail, items }, group) => (
+            <div className={`funding-group funding-group-${group}`} key={label}>
+              <h4><span className="funding-matrix-tag">{label}</span><span className="funding-group-count">{items.length} items</span></h4>
+              <p>{detail}</p>
               <ul className="funding-bullets">{items.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
           ))}
@@ -89,28 +90,22 @@ export default function FundingReadiness() {
             <p className="funding-lede">Bring the idea, plan, and records you have today. Amerind Nation helps clarify your budget, funding need, and repayment path, then helps prepare the documents you can review and use with prospective lenders.</p>
             <div className="pd-actions">
               <AssessmentLink />
-              <Link className="pd-button pd-button-white" href="/resources/funding-templates">Download Free Templates <span aria-hidden="true">→</span></Link>
+              <Link className="pd-text-link" href="/resources/funding-templates">Download Free Templates <span aria-hidden="true">→</span></Link>
             </div>
           </div>
-          <Image
-            className="funding-hero-image"
-            src="/collab.webp"
-            width={660}
-            height={466}
-            sizes="(max-width: 790px) 0px, (max-width: 1200px) 37vw, 462px"
-            alt=""
-          />
+          <aside className="funding-hero-sheet pd-sheet-stack" aria-label="The four phases of loan preparation">
+            <div className="pd-sheet">
+              <p className="pd-sheet-head"><span>Loan preparation</span><span>Four phases</span></p>
+              <ol>
+                {phases.map(({ id, title, purpose }) => (
+                  <li key={id}><a href="#loan-checklist"><span className="funding-toc-title">{title}</span><span className="funding-toc-purpose">{purpose}</span></a></li>
+                ))}
+              </ol>
+            </div>
+          </aside>
         </div>
       </section>
-      <nav className="funding-jump" aria-label="Funding guide sections">
-        <div className="pd-wrap">
-          <a href="#lending-paths">Lending paths</a>
-          <a href="#loan-checklist">Checklist</a>
-          <a href="#transaction-types">Transaction supplements</a>
-          <a href="#funding-templates">Free templates</a>
-          <a href="#funding-questions">Common questions</a>
-        </div>
-      </nav>
+      <FundingJump />
 
       <section className="funding-section funding-tint" aria-labelledby="funding-process-title">
         <div className="pd-wrap">

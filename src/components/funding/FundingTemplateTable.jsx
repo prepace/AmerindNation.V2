@@ -85,6 +85,7 @@ export default function FundingTemplateTable({ rows }) {
             {rows.map((row) => (
               <tr key={row.id} id={`template-${row.id}`} role="row">
                 <th className="funding-template-summary" scope="row" role="rowheader" aria-labelledby={`template-title-${row.id}`}>
+                  <span className="funding-template-number" aria-hidden="true">{row.id}</span>
                   <span className="funding-template-title" id={`template-title-${row.id}`}>{row.title}</span>
                   <p className="funding-template-audience">{row.audience}</p>
                   <p>{row.description}</p>
@@ -104,6 +105,7 @@ export default function FundingTemplateTable({ rows }) {
                       <FundingPreviewIcon />
                       Preview
                     </a>
+                    <div className="funding-format-group" role="group" aria-label={`Download ${row.title}`}>
                     {formats.map((format) => {
                       const { href, descriptor } = row.downloads[format];
                       return (
@@ -120,8 +122,9 @@ export default function FundingTemplateTable({ rows }) {
                         </a>
                       );
                     })}
+                    </div>
                     <Link
-                      className="funding-file-action funding-format-action"
+                      className="funding-file-action funding-format-action funding-help-action"
                       href={row.helpHref}
                       aria-label={`Help? ${row.title}`}
                     >

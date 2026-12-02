@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { phases } from "./guide-content";
 
-const statuses = ["Have it", "Need help", "Not applicable", "Unsure"];
+const statuses = [
+  { value: "Have it", tone: "have" },
+  { value: "Need help", tone: "help" },
+  { value: "Not applicable", short: "N/A", tone: "na" },
+  { value: "Unsure", tone: "unsure" },
+];
 
 export default function FundingChecklist() {
   const [active, setActive] = useState(phases[0].id);
@@ -11,6 +16,12 @@ export default function FundingChecklist() {
   const [announcement, setAnnouncement] = useState("");
   const [copyFallback, setCopyFallback] = useState("");
   const current = phases.find((phase) => phase.id === active);
+
+  function setStatus(phase, row, value) {
+    setSelections((previous) => ({ ...previous, [phase]: { ...previous[phase], [row]: value } }));
+    setAnnouncement("");
+    setCopyFallback("");
+  }
 
   function selectPhase(id) {
     setActive(id === active ? "" : id);
@@ -39,53 +50,59 @@ export default function FundingChecklist() {
 
   return (
     <div className="funding-checklist">
-      {phases.map((phase, index) => (
-        <div className="funding-phase" key={phase.id}>
-          <h3>
-            <button
-              className="funding-phase-toggle"
-              type="button"
-              aria-expanded={active === phase.id}
-              aria-controls={`funding-phase-${phase.id}`}
-              onClick={() => selectPhase(phase.id)}
-            >
-              <span className="funding-phase-index">Phase {index + 1}</span>
-              <span>{phase.title}</span>
-              <span className="funding-disclosure" aria-hidden="true">{active === phase.id ? "−" : "+"}</span>
-            </button>
-          </h3>
-          <div className="funding-phase-body" id={`funding-phase-${phase.id}`} hidden={active !== phase.id}>
-            <p>{phase.purpose}</p>
-            <ul className="funding-checklist-rows">
-              {phase.items.map((item, row) => {
-                const key = `funding-${phase.id}-item-${row}`;
-                return (
-                  <li key={item}>
-                    <span id={key}>{item}</span>
-                    <select
-                      aria-labelledby={key}
-                      value={selections[phase.id]?.[row] || ""}
-                      onChange={(event) => {
-                        const value = event.currentTarget.value;
-                        setSelections((previous) => ({
-                          ...previous,
-                          [phase.id]: { ...previous[phase.id], [row]: value },
-                        }));
-                        setAnnouncement("");
-                        setCopyFallback("");
-                      }}
-                    >
-                      <option value="">Choose status</option>
-                      {statuses.map((status) => <option key={status}>{status}</option>)}
-                    </select>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="funding-phase-outcome"><strong>Next decision</strong> {phase.outcome}</p>
+      {phases.map((phase, index) => {
+        const marked = Object.values(selections[phase.id] ?? {}).filter(Boolean).length;
+        const total = phase.items.length;
+        return (
+          <div className="funding-phase" key={phase.id}>
+            <h3>
+              <button
+                className="funding-phase-toggle"
+                type="button"
+                aria-expanded={active === phase.id}
+                aria-controls={`funding-phase-${phase.id}`}
+                onClick={() => selectPhase(phase.id)}
+              >
+                <span className="funding-phase-index"><span className="pd-visually-hidden">Phase </span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{phase.title}</span>
+                <span className="funding-phase-count" data-started={marked > 0 || undefined} data-complete={marked === total || undefined}>{marked} of {total} marked</span>
+                <span className="funding-disclosure" aria-hidden="true">{active === phase.id ? "−" : "+"}</span>
+              </button>
+            </h3>
+            <div className="funding-phase-meter" aria-hidden="true"><span style={{ width: `${(marked / total) * 100}%` }} /></div>
+            <div className="funding-phase-body" id={`funding-phase-${phase.id}`} hidden={active !== phase.id}>
+              <p>{phase.purpose}</p>
+              <ul className="funding-checklist-rows">
+                {phase.items.map((item, row) => {
+                  const key = `funding-${phase.id}-item-${row}`;
+                  const selected = selections[phase.id]?.[row] || "";
+                  return (
+                    <li key={item}>
+                      <span id={key}>{item}</span>
+                      <div className="funding-status" role="group" aria-labelledby={key}>
+                        {statuses.map(({ value, short, tone }) => (
+                          <button
+                            key={value}
+                            type="button"
+                            className={`funding-status-option funding-status-${tone}`}
+                            aria-pressed={selected === value}
+                            aria-label={short ? value : undefined}
+                            title={short ? value : undefined}
+                            onClick={() => setStatus(phase.id, row, selected === value ? "" : value)}
+                          >
+                            {short ?? value}
+                          </button>
+                        ))}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="funding-phase-outcome"><strong>Next decision</strong> {phase.outcome}</p>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
       {current && (
         <>
           <div className="pd-actions funding-checklist-tools">

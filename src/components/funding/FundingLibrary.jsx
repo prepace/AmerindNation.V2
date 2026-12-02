@@ -62,9 +62,16 @@ export default function FundingLibrary({ compact = false }) {
         <p className="funding-lede">Use the ten blank templates at your own pace. If you’d like help, bring your existing materials to Amerind Nation. You can start a conversation with whatever you have.</p>
 
         {compact ? (
-          <div className="pd-actions funding-download-actions">
-            <Link className="pd-button" href={library}>Download Free Templates <span aria-hidden="true">→</span></Link>
-          </div>
+          <>
+            <ol className="funding-index">
+              {schema.templates.map(({ id, title }) => (
+                <li key={id}><Link href={`${library}#template-${id}`}><span>{id}</span>{title}<span aria-hidden="true">→</span></Link></li>
+              ))}
+            </ol>
+            <div className="pd-actions funding-download-actions">
+              <Link className="pd-button" href={library}>Download Free Templates <span aria-hidden="true">→</span></Link>
+            </div>
+          </>
         ) : (
           <>
             <DownloadActions />
