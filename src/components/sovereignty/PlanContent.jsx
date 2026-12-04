@@ -49,7 +49,7 @@ export function AfterPlan() {
     <p className="sp-intro">The plans are the Tribe&apos;s to keep. Building comes later, and only when the Tribe asks.</p>
     <ul className="sp-list"><li>Each next step is priced in writing, after the plan and before any work begins.</li><li>For each step, the Tribe can partner with Amerind or tell us what it already has, and we build around it.</li><li>The Tribe owns the assets and the data, and its own people are trained to run them.</li></ul>
     <p className="sp-note">Not included: engineering studies, equipment, construction, and any promise of grant awards or savings.</p>
-    <Link className="sp-button" href="/sovereignty-plans/pricing">Build your proposal <span aria-hidden="true">→</span></Link>
+    <Link className="sp-button" href="/contact?for=government#booking">Book a conversation <span aria-hidden="true">→</span></Link>
   </div></section>;
 }
 

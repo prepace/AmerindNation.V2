@@ -24,7 +24,7 @@ export default function FundingAndDelivery() {
       <section className="border-y border-[#d9c49a] bg-[#eeeae0] px-5 py-16 md:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div><p className="mono-eyebrow text-xs font-bold uppercase tracking-[.16em] text-[#1d4a42]">Your Nation. Your priorities.</p><h2 className="mt-4 text-4xl text-[#1d4a42] md:text-5xl">Tribal Sovereignty Plans</h2><p className="mt-5 max-w-2xl text-lg leading-8 text-[#50524b]">Listen. Map. Plan. A written plan for each area your Nation chooses.</p><p className="mt-3 text-sm leading-7 text-[#50524b]">Twelve areas to choose from. A written plan and one prepared grant application for each. The priorities and the finished work stay with the Tribe.</p></div>
-          <div className="flex flex-wrap gap-4 lg:justify-end"><Link href="/sovereignty-plans#areas" className="inline-flex min-h-12 items-center rounded-sm border border-[#1d4a42] px-5 py-3 font-semibold text-[#1d4a42]">See the twelve areas</Link><Link href="/sovereignty-plans/pricing" className="inline-flex min-h-12 items-center rounded-sm bg-[#1d4a42] px-5 py-3 font-semibold text-[#fbfaf6]">Build your proposal →</Link></div>
+          <div className="flex flex-wrap gap-4 lg:justify-end"><Link href="/sovereignty-plans#areas" className="inline-flex min-h-12 items-center rounded-sm border border-[#1d4a42] px-5 py-3 font-semibold text-[#1d4a42]">See the twelve areas</Link><Link href="/contact?for=government#booking" className="inline-flex min-h-12 items-center rounded-sm bg-[#1d4a42] px-5 py-3 font-semibold text-[#fbfaf6]">Book a conversation</Link></div>
         </div>
       </section>
 

@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="pd-wrap pd-footer-main">
         <div className="pd-footer-contacts">
           <h2>Amerind Nation</h2>
-          <p>Native-owned planning for public and private organizations.</p>
+          <p>Native-owned planning and funding for governments and business owners.</p>
           <p>Jennifer Schlosberg, Founder and CEO</p>
           <a href="mailto:jenni@amerindnation.com">jenni@amerindnation.com</a>
           <p>Pace Ellsworth, Chief Information Officer</p>
@@ -15,8 +15,7 @@ export default function Footer() {
         <nav aria-label="Services and company">
           <h3>Services and company</h3>
           <ul>
-            <li><Link href="/funding-readiness">Funding Planning &amp; Loan Preparation</Link></li>
-            <li><Link href="/resources/funding-templates">Free funding templates</Link></li>
+            <li><Link href="/funding-readiness">For business owners</Link></li>
             <li><Link href="/sovereignty-plans">Tribal Sovereignty Plans</Link></li>
             <li><Link href="/funding-and-delivery">Funding and infrastructure delivery</Link></li>
             <li><Link href="/services">Services</Link></li>
@@ -39,7 +38,7 @@ export default function Footer() {
       <div className="pd-wrap pd-footer-bottom">
         <span>© Amerind Nation LLC</span>
         <div>
-          <Link href="/contact">Contact</Link>
+          <Link href="/contact#booking">Book a conversation</Link>
           <Link href="/dashboard">Client login</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>

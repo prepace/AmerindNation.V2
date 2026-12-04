@@ -3,7 +3,7 @@ import { fundingHref } from "@/lib/funding/context";
 
 export const templateLibraryHref = "/resources/funding-templates";
 
-export function AssessmentLink({ context = {}, children = "Start My Funding Plan", className = "pd-button" }) {
+export function AssessmentLink({ context = {}, children = "Book a conversation", className = "pd-button" }) {
   return (
     <Link className={className} href={`${fundingHref("/contact", context)}#booking`}>
       {children}<span aria-hidden="true">→</span>

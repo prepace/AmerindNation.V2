@@ -4,8 +4,9 @@ import { readFundingContext } from "@/lib/funding/context";
 import "@/components/funding/funding.css";
 
 export const metadata = {
+  robots: { index: false },
   title: "Document Preparation Consultation",
-  description: "Get help identifying the documents your funding project needs. Bring your existing materials to a Funding & Delivery Assessment.",
+  description: "Get help identifying the documents your funding project needs. Start with a free first conversation.",
   alternates: { canonical: "/document-preparation-consultation" },
 };
 
@@ -35,9 +36,9 @@ export default async function Consultation({ searchParams }) {
           <h1>Let’s fill these out together.</h1>
           <p className="funding-lede">Bring your idea, your plan, and whatever records you already have. We’ll help identify the documents that fit your situation, clarify what’s missing, and discuss what preparation work you need. You can talk with us before completing any templates.</p>
           {selected.length > 0 && <p className="funding-selected"><strong>Your topics</strong> {selected.join(" · ")}. <Link href={templateLibraryHref}>Choose a different template</Link></p>}
-          <p className="funding-next-step">Start with a Funding &amp; Delivery Assessment. We’ll discuss the project and the scope, deliverables, and fees or quotation process for any further work.</p>
+          <p className="funding-next-step">Start with a first conversation. We’ll discuss the project and the scope, deliverables, and fees or quotation process for any further work.</p>
           <div className="pd-actions">
-            <AssessmentLink context={context}>Schedule a Funding &amp; Delivery Assessment</AssessmentLink>
+            <AssessmentLink context={context}>Book a conversation</AssessmentLink>
             <Link className="pd-text-link" href={templateLibraryHref}>Browse Free Templates</Link>
           </div>
         </div>
@@ -72,7 +73,7 @@ export default async function Consultation({ searchParams }) {
         <div className="pd-wrap">
           <h2>Discuss your documents with Amerind Nation</h2>
           <div className="pd-actions">
-            <AssessmentLink context={context}>Schedule a Funding &amp; Delivery Assessment</AssessmentLink>
+            <AssessmentLink context={context}>Book a conversation</AssessmentLink>
             <Link className="pd-text-link" href={templateLibraryHref}>Browse Free Templates</Link>
           </div>
         </div>

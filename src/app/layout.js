@@ -4,7 +4,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
 const title = "Amerind Nation | Planning for Public and Private Organizations";
-const description = "Native-owned planning for Tribal, state, and local governments, for-profit companies, and nonprofits. Choose your areas and build your proposal.";
+const description = "Native-owned planning and funding for Tribal and local governments and for business owners. It starts with a free first conversation.";
 const planningImage = "/solarFarm.jpeg";
 
 export const metadata = {

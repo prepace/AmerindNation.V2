@@ -4,13 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { primaryCta, proposalHref } from "@/lib/siteContent";
+import { primaryCta, primaryHref } from "@/lib/siteContent";
 
 const links = [
-  ["/#areas", "Planning areas"],
-  ["/#method", "How it works"],
-  ["/#fees", "Fees"],
-  ["/funding-readiness", "Funding"],
+  ["/#method", "How we work"],
+  ["/#work", "Our work"],
+  ["/funding-readiness", "Business owners"],
   ["/about", "About"],
 ];
 
@@ -36,7 +35,7 @@ export default function Navigation() {
             <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}>{label}</Link>
           ))}
         </nav>
-        <Link className="pd-button pd-nav-cta" href={proposalHref} onClick={() => setOpen(false)}>
+        <Link className="pd-button pd-nav-cta" href={primaryHref} onClick={() => setOpen(false)}>
           {primaryCta} <span aria-hidden="true">→</span>
         </Link>
         <button

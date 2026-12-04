@@ -3,6 +3,7 @@ import FundingLibrary from "@/components/funding/FundingLibrary";
 import "@/components/funding/funding.css";
 
 export const metadata = {
+  robots: { index: false },
   title: "Free Funding Templates",
   description: "Fill out ten funding and loan-preparation worksheets in your browser, or download Word, PDF, Excel, and Markdown files and the complete ZIP.",
   alternates: { canonical: "/resources/funding-templates" },

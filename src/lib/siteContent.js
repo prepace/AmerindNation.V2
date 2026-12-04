@@ -1,4 +1,5 @@
-export const primaryCta = "Build your proposal";
+export const primaryCta = "Book a conversation";
+export const primaryHref = "/contact#booking";
 export const proposalHref = "/proposal";
 
 export const services = [

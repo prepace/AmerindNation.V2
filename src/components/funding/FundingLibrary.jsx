@@ -93,7 +93,7 @@ export default function FundingLibrary({ compact = false }) {
                 <h3>Ready for help with your funding plan?</h3>
                 <p>Start with your idea and the records you have. At the assessment, we’ll discuss the documents you need, the planning work involved, and the scope and fees for any engagement.</p>
               </div>
-              <Link className="pd-text-link" href="/contact#booking">Start My Funding Plan <span aria-hidden="true">→</span></Link>
+              <Link className="pd-text-link" href="/contact#booking">Book a conversation <span aria-hidden="true">→</span></Link>
             </div>
           </>
         )}

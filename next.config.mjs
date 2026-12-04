@@ -18,7 +18,10 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/planning-demo", destination: "/", permanent: true },
-      { source: "/planning-demo/proposal", destination: "/proposal", permanent: true },
+      { source: "/planning-demo/proposal", destination: "/contact", permanent: false },
+      { source: "/proposal", destination: "/contact", permanent: false },
+      { source: "/sovereignty-plans/pricing", destination: "/contact?for=government", permanent: false },
+      { source: "/sovereignty-plans/request", destination: "/contact?for=government", permanent: false },
     ];
   },
 };

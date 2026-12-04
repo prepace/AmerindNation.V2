@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { primaryCta, proposalHref, trackRecordStats } from "@/lib/siteContent";
+import { primaryCta, primaryHref, trackRecordStats } from "@/lib/siteContent";
 
-export function CTAButton({ href = proposalHref, children = primaryCta, variant = "primary" }) {
+export function CTAButton({ href = primaryHref, children = primaryCta, variant = "primary" }) {
   const classes =
     variant === "secondary"
       ? "border border-[#c7a76c] text-[#f8f4ea] hover:bg-[#f8f4ea] hover:text-[#18352d]"
@@ -38,7 +38,7 @@ export function PageHero({
   eyebrow,
   title,
   description,
-  primaryHref = proposalHref,
+  primaryHref: heroHref = primaryHref,
   primaryText = primaryCta,
   secondaryHref,
   secondaryText,
@@ -67,7 +67,7 @@ export function PageHero({
             {description}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <CTAButton href={primaryHref}>{primaryText}</CTAButton>
+            <CTAButton href={heroHref}>{primaryText}</CTAButton>
             {secondaryHref && (
               <CTAButton href={secondaryHref} variant="secondary">
                 {secondaryText}

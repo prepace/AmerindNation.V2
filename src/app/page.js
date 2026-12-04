@@ -1,14 +1,17 @@
 import Link from "next/link";
-import PlanningCatalog from "@/components/planning-demo/PlanningCatalog";
-import { primaryCta, proposalHref } from "@/lib/siteContent";
+import { primaryCta, proofPoints } from "@/lib/siteContent";
 
 export const metadata = { alternates: { canonical: "/" } };
 
+const governmentHref = "/contact?for=government#booking";
+
 const stages = [
-  { name: "Listen", body: "Tell us what matters to your leadership, what is already underway, and which decisions are coming up." },
-  { name: "Map", body: "Together we identify the systems, records, people, and agreements behind each area you choose." },
-  { name: "Plan", body: "You receive a written plan showing your options, who can act, and what to do first. You decide what happens next." },
+  { name: "Listen", body: "We sit down with your leadership and ask what matters, what is already underway, and which decisions are coming up." },
+  { name: "Map", body: "We take your answers back and work out what is in place, who decides, and where the money could come from." },
+  { name: "Plan", body: "We walk you through where you stand and what to do first. The written plan is yours when you engage us, and we stay with it through funding." },
 ];
+
+const work = proofPoints.filter(({ href }) => href === "/yakama-ev" || href === "/itc-water");
 
 export default function Home() {
   return (
@@ -16,12 +19,13 @@ export default function Home() {
       <section className="pd-hero" aria-labelledby="pd-home-title">
         <div className="pd-wrap pd-hero-grid">
           <div className="pd-hero-copy">
-            <h1 id="pd-home-title">A written plan for the work ahead.</h1>
-            <p>Amerind Nation is a Native-owned planning firm. Choose the areas that matter to your government or organization. We map what’s in place, identify who makes the decisions, and write a plan you can act on.</p>
+            <h1 id="pd-home-title">Every plan starts with the right questions.</h1>
+            <p>Amerind Nation is a Native-owned planning and funding firm for Tribal and local governments. We listen first, work out where you stand, and stay with the plan through funding.</p>
             <div className="pd-actions">
-              <Link className="pd-button pd-button-light" href={proposalHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
-              <Link className="pd-text-link" href="/funding-readiness">Funding Readiness <span aria-hidden="true">→</span></Link>
+              <Link className="pd-button pd-button-light" href={governmentHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
+              <Link className="pd-text-link" href="/funding-readiness">I own a business <span aria-hidden="true">→</span></Link>
             </div>
+            <p className="pd-hero-note">The first conversation is free.</p>
           </div>
           <figure className="pd-hero-figure pd-sheet-stack">
             <div className="pd-sheet">
@@ -38,19 +42,64 @@ export default function Home() {
         </div>
       </section>
 
-      <PlanningCatalog />
+      <section className="pd-doors" id="doors" aria-labelledby="pd-doors-title">
+        <div className="pd-wrap">
+          <h2 id="pd-doors-title">Two front doors</h2>
+          <div className="pd-doors-grid">
+            <article className="pd-door">
+              <h3>Tribal and local governments</h3>
+              <p>Councils, resolutions, public money, and long timelines. Our Tribal work is sovereign to sovereign. Towns and Tribes often share the same roads and water, and we can sit in both rooms.</p>
+              <div className="pd-door-actions">
+                <Link className="pd-text-link" href={governmentHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
+                <Link className="pd-door-more" href="/sovereignty-plans">Tribal Sovereignty Plans</Link>
+              </div>
+            </article>
+            <article className="pd-door">
+              <h3>Business owners</h3>
+              <p>You have a business to run and limited time. Funding has rules nobody teaches. We explain them, ask the questions, and do the analysis with you.</p>
+              <div className="pd-door-actions">
+                <Link className="pd-text-link" href="/funding-readiness">How we work with owners <span aria-hidden="true">→</span></Link>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section className="pd-method" id="method" aria-labelledby="pd-method-title">
         <div className="pd-wrap">
-          <h2 id="pd-method-title">How planning works</h2>
+          <h2 id="pd-method-title">How we work</h2>
           <ol>{stages.map(({ name, body }) => <li key={name}><h3>{name}</h3><p>{body}</p></li>)}</ol>
         </div>
       </section>
 
-      <section className="pd-fees" id="fees" aria-labelledby="pd-fees-title">
+      <section className="pd-work" id="work" aria-labelledby="pd-work-title">
+        <div className="pd-wrap">
+          <div className="pd-work-heading">
+            <h2 id="pd-work-title">Recent work</h2>
+            <Link className="pd-text-link" href="/portfolio">See the track record <span aria-hidden="true">→</span></Link>
+          </div>
+          <ul className="pd-work-list">
+            {work.map(({ title, status, metric, description, href }) => (
+              <li key={href}>
+                <Link href={href}>
+                  <span className="pd-work-metric">{metric}</span>
+                  <span className="pd-work-body">
+                    <span className="pd-work-status">{status}</span>
+                    <span className="pd-work-title">{title}</span>
+                    <span className="pd-work-description">{description}</span>
+                  </span>
+                  <span className="pd-work-arrow" aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="pd-fees" id="start" aria-labelledby="pd-start-title">
         <div className="pd-wrap pd-fees-row">
-          <div><h2 id="pd-fees-title">See the scope and fees.</h2><p>Choose your areas to see the scope, the installment at signing, and the balance on delivery. Download a sample proposal to review with your team.</p><p className="pd-fees-note">No grant award or savings is promised. All terms are confirmed in writing.</p></div>
-          <Link className="pd-button pd-button-light" href={proposalHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
+          <div><h2 id="pd-start-title">Start with a conversation.</h2><p>Bring the project, the question, or the idea as it stands. You don’t need paperwork to start, and the first conversation is free.</p><p className="pd-fees-note">No grant award or savings is promised. All terms are confirmed in writing.</p></div>
+          <Link className="pd-button pd-button-light" href={governmentHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </div>

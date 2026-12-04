@@ -99,7 +99,22 @@
 .pd-hero-copy p { max-width: 48ch; margin: 25px 0 30px; color: #d5ddd3; font-size: clamp(1.03rem, 1.42vw, 1.18rem); line-height: 1.65; }
 .pd-hero .pd-text-link { color: var(--pd-paper); text-decoration-color: var(--pd-gold); }
 .pd-hero-figure { margin-bottom: -68px; transform: rotate(.7deg); }
-.pd-hero + .pd-catalog { padding-top: calc(68px + clamp(50px, 6vw, 84px)); }
+.pd-hero + :is(.pd-catalog, .pd-doors) { padding-top: calc(68px + clamp(50px, 6vw, 84px)); }
+.pd-hero-copy .pd-hero-note { margin: 16px 0 0; color: #b9c5b8; font-size: .86rem; }
+.pd-hero-copy .pd-actions { margin-top: 30px; }
+.pd-hero-copy p:has(+ .pd-actions) { margin-bottom: 0; }
+
+/* Two doors */
+.pd-doors, .pd-work { padding-block: clamp(50px, 6vw, 84px); }
+.pd-home :is(.pd-doors, .pd-work) h2 { font-size: clamp(2.25rem, 3.6vw, 3.35rem); letter-spacing: -.035em; }
+.pd-doors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+.pd-door { display: flex; flex-direction: column; padding: 28px 30px 16px; background: var(--pd-sheet); border: 1px solid #b5bcae; border-radius: 3px; transition: border-color .18s ease, box-shadow .18s ease; }
+.pd-door:hover { border-color: var(--pd-forest); box-shadow: 0 10px 22px -16px rgba(18, 50, 41, .55); }
+.pd-door h3 { font-size: 1.8rem; letter-spacing: -.02em; }
+.pd-door p { max-width: 48ch; margin: 12px 0 22px; color: #485349; font-size: .96rem; }
+.pd-door-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--pd-rule); }
+.pd-door-more { display: inline-flex; align-items: center; min-height: 42px; color: var(--pd-muted); font-size: .84rem; text-decoration: underline; text-decoration-color: var(--pd-rule); }
+.pd-door-more:hover { color: var(--pd-forest); text-decoration-color: var(--pd-forest); }
 
 /* Catalog */
 .pd-catalog, .pd-method, .pd-fees { padding-block: clamp(50px, 6vw, 84px); }
@@ -159,6 +174,20 @@
 .pd-method li h3 { font-size: 1.8rem; }
 .pd-method li p, .pd-fees-row p { color: #485349; font-size: .96rem; }
 
+/* Recent work */
+.pd-work { border-top: 1px solid var(--pd-rule); }
+.pd-work-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 40px; }
+.pd-work-list { margin-top: 26px; list-style: none; border-top: 1px solid var(--pd-ink); }
+.pd-work-list a { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) auto; gap: 8px 28px; align-items: baseline; padding-block: 24px; border-bottom: 1px solid var(--pd-rule); color: inherit; text-decoration: none; }
+.pd-work-metric { color: var(--pd-forest); font: 400 clamp(2rem, 3.2vw, 2.7rem)/1 var(--pd-serif); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.pd-work-body { display: grid; gap: 4px; }
+.pd-work-status { color: #73551c; font: 600 .71rem/1.5 var(--pd-sans); letter-spacing: .1em; text-transform: uppercase; }
+.pd-work-title { color: var(--pd-forest); font: 400 1.4rem/1.25 var(--pd-serif); letter-spacing: -.01em; }
+.pd-work-description { max-width: 62ch; color: #485349; font-size: .94rem; }
+.pd-work-arrow { color: var(--pd-ochre); font-size: 1.15rem; transition: transform .18s ease; }
+.pd-work-list a:hover .pd-work-arrow { transform: translateX(4px); }
+.pd-work-list a:hover .pd-work-title { text-decoration: underline; text-decoration-color: var(--pd-ochre); text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+
 /* Fees */
 .pd-fees { color: #fff; background: var(--pd-deep); }
 .pd-fees h2 { color: var(--pd-paper); }
@@ -213,7 +242,16 @@
   .pd-hero .pd-actions .pd-button { min-height: 54px; font-size: .95rem; }
   .pd-hero .pd-actions .pd-text-link { min-height: 48px; }
   .pd-hero-figure { margin-bottom: -56px; transform: none; }
-  .pd-hero + .pd-catalog { padding-top: 106px; }
+  .pd-hero + :is(.pd-catalog, .pd-doors) { padding-top: 106px; }
+  .pd-hero-copy .pd-actions { margin-top: 24px; }
+  .pd-hero-copy .pd-hero-note { margin-top: 6px; }
+  .pd-doors-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+  .pd-door { padding: 20px 18px 10px; }
+  .pd-door h3 { font-size: 1.6rem; }
+  .pd-door p { margin-bottom: 16px; }
+  .pd-door-actions .pd-text-link { min-height: 48px; }
+  .pd-work-list a { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding-block: 18px; }
+  .pd-work-body { grid-column: 1 / -1; grid-row: 2; }
   .pd-sheet dl > div { grid-template-columns: 1fr; }
   .pd-catalog-heading, .pd-fees-row { align-items: flex-start; flex-direction: column; gap: 12px; }
   .pd-catalog-heading > p { margin: 0; }
