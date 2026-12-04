@@ -9,7 +9,7 @@ import { primaryCta, primaryHref } from "@/lib/siteContent";
 const links = [
   ["/#method", "How we work"],
   ["/#work", "Our work"],
-  ["/funding-readiness", "Business owners"],
+  ["/sage", "Business owners"],
   ["/about", "About"],
 ];
 

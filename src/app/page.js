@@ -11,7 +11,11 @@ const stages = [
   { name: "Plan", body: "We walk you through where you stand and what to do first. The written plan is yours when you engage us, and we stay with it through funding." },
 ];
 
-const work = proofPoints.filter(({ href }) => href === "/yakama-ev" || href === "/itc-water");
+const work = proofPoints
+  .filter(({ href }) => ["/yakama-ev", "/itc-water", "/partners"].includes(href))
+  .map((item) => item.href === "/partners"
+    ? { ...item, metric: "53", description: "Fifty-three partner organizations joined this application across regions and disciplines." }
+    : item);
 
 export default function Home() {
   return (
@@ -23,7 +27,7 @@ export default function Home() {
             <p>Amerind Nation is a Native-owned planning and funding firm for Tribal and local governments. We listen first, work out where you stand, and stay with the plan through funding.</p>
             <div className="pd-actions">
               <Link className="pd-button pd-button-light" href={governmentHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
-              <Link className="pd-text-link" href="/funding-readiness">I own a business <span aria-hidden="true">→</span></Link>
+              <Link className="pd-text-link" href="/sage">I own a business <span aria-hidden="true">→</span></Link>
             </div>
             <p className="pd-hero-note">The first conversation is free.</p>
           </div>
@@ -47,7 +51,8 @@ export default function Home() {
           <h2 id="pd-doors-title">Two front doors</h2>
           <div className="pd-doors-grid">
             <article className="pd-door">
-              <h3>Tribal and local governments</h3>
+              <p className="pd-label">For Tribal and local governments</p>
+              <h3>Amerind Nation</h3>
               <p>Councils, resolutions, public money, and long timelines. Our Tribal work is sovereign to sovereign. Towns and Tribes often share the same roads and water, and we can sit in both rooms.</p>
               <div className="pd-door-actions">
                 <Link className="pd-text-link" href={governmentHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
@@ -55,10 +60,11 @@ export default function Home() {
               </div>
             </article>
             <article className="pd-door">
-              <h3>Business owners</h3>
+              <p className="pd-label">For business owners</p>
+              <h3>Amerind Sage</h3>
               <p>You have a business to run and limited time. Funding has rules nobody teaches. We explain them, ask the questions, and do the analysis with you.</p>
               <div className="pd-door-actions">
-                <Link className="pd-text-link" href="/funding-readiness">How we work with owners <span aria-hidden="true">→</span></Link>
+                <Link className="pd-text-link" href="/sage">How Sage works <span aria-hidden="true">→</span></Link>
               </div>
             </article>
           </div>
@@ -74,10 +80,7 @@ export default function Home() {
 
       <section className="pd-work" id="work" aria-labelledby="pd-work-title">
         <div className="pd-wrap">
-          <div className="pd-work-heading">
-            <h2 id="pd-work-title">Recent work</h2>
-            <Link className="pd-text-link" href="/portfolio">See the track record <span aria-hidden="true">→</span></Link>
-          </div>
+          <h2 id="pd-work-title">Recent work</h2>
           <ul className="pd-work-list">
             {work.map(({ title, status, metric, description, href }) => (
               <li key={href}>

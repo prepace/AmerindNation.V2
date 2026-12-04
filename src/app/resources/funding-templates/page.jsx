@@ -14,7 +14,7 @@ export default function FundingTemplates() {
     <div className="funding-page">
       <header className="funding-hero">
         <div className="pd-wrap funding-hero-inner">
-          <Link className="pd-text-link" href="/funding-readiness">← Funding planning and loan preparation</Link>
+          <Link className="pd-text-link" href="/sage">← Amerind Sage</Link>
           <h1>Free funding templates</h1>
           <p className="funding-lede">Build a funding file you can reuse. Download the documents you need or get the full pack.</p>
         </div>

@@ -1,16 +1,27 @@
-import { CaseStudyHero, FinalCTA, SectionHeader } from "@/components/Marketing";
+import Link from "next/link";
+import { primaryCta, primaryHref } from "@/lib/siteContent";
+import "@/components/funding/funding.css";
+import "@/components/pages.css";
 
 export const metadata = {
   title: "Inter Tribal Council Water Quality Technical Assistance",
   description: "Highest-rated / anticipated USBR Native American Affairs technical-assistance award for nine Oklahoma Tribal Nations.",
+  alternates: { canonical: "/itc-water" },
 };
 
-const notes = [
-  "Bureau of Reclamation / Native American Affairs: Technical Assistance to Tribes FY2025",
-  "NOFO No. R25AS00293",
-  "Application title: Inter Tribal Council (Nine OK Tribal Nations) - Drinking Water Quality Testing, Accessibility Assessment & Recommendations",
-  "Application was among the highest rated and is being considered for award",
-  "Anticipated federal funding amount: $675,000",
+const stats = [
+  ["$675,000", "Anticipated federal funding amount"],
+  ["9", "Oklahoma Tribal Nations"],
+  ["FY2025", "Technical Assistance to Tribes"],
+  ["R25AS00293", "NOFO number"],
+];
+
+const record = [
+  ["Program", "Bureau of Reclamation / Native American Affairs: Technical Assistance to Tribes FY2025"],
+  ["NOFO", "No. R25AS00293"],
+  ["Application title", "Inter Tribal Council (Nine OK Tribal Nations) - Drinking Water Quality Testing, Accessibility Assessment & Recommendations"],
+  ["Status", "Among the highest rated and being considered for award"],
+  ["Anticipated funding", "$675,000 in federal funding"],
 ];
 
 const conditions = [
@@ -25,51 +36,52 @@ const conditions = [
 
 export default function ItcWater() {
   return (
-    <>
-      <CaseStudyHero
-        status="Highest Rated / Anticipated Award"
-        title="Inter Tribal Council Water Quality Technical Assistance"
-        description="A Bureau of Reclamation Native American Affairs technical-assistance application for nine Oklahoma Tribal Nations, among the highest rated and being considered for an anticipated $675,000 award."
-        stats={[
-          { value: "$675,000", label: "Anticipated federal funding amount" },
-          { value: "9", label: "Oklahoma Tribal Nations" },
-          { value: "FY2025", label: "Technical Assistance to Tribes" },
-          { value: "R25AS00293", label: "NOFO number" },
-        ]}
-      />
-      <section className="px-5 py-20 md:px-8">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+    <div className="funding-page">
+      <section className="funding-hero cs-hero">
+        <div className="pd-wrap funding-hero-inner">
+          <p className="pd-label">Case study · Highest rated, anticipated award</p>
+          <h1>Inter Tribal Council Water Quality Technical Assistance</h1>
+          <p className="funding-lede">A Bureau of Reclamation Native American Affairs technical-assistance application for nine Oklahoma Tribal Nations, among the highest rated and being considered for an anticipated $675,000 award.</p>
+          <dl className="cs-stats">
+            {stats.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+
+      <section className="funding-section" aria-labelledby="itc-application-title">
+        <div className="pd-wrap cs-split">
           <div>
-            <SectionHeader
-              eyebrow="Application Notes"
-              title="A high-scoring technical-assistance application."
-              description="The application advances drinking water quality testing, accessibility assessment, and recommendations for nine Oklahoma Tribal Nations. Final award terms remain subject to agency review and agreement development."
-            />
-            <div className="mt-8 space-y-3">
-              {notes.map((note) => (
-                <p key={note} className="rounded-lg border border-[#e1dacb] bg-white p-4 text-sm leading-6 text-[#56645f]">
-                  {note}
-                </p>
-              ))}
-            </div>
+            <h2 id="itc-application-title">A high-scoring technical-assistance application</h2>
+            <p>The application advances drinking water quality testing, accessibility assessment, and recommendations for nine Oklahoma Tribal Nations. Final award terms remain subject to agency review and agreement development.</p>
           </div>
-          <div>
-            <SectionHeader
-              eyebrow="Conditions"
-              title="Subject to award and compliance development."
-              description="The anticipated award remains subject to final federal requirements, agreement terms, and applicable compliance processes."
-            />
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {conditions.map((condition) => (
-                <div key={condition} className="rounded-lg border border-[#e1dacb] bg-[#fbf7ed] p-4 text-sm font-semibold text-[#18352d]">
-                  {condition}
-                </div>
-              ))}
+          <div className="cs-record pd-sheet-stack">
+            <div className="pd-sheet">
+              <p className="pd-sheet-head"><span>Application record</span><span>Northeast Oklahoma</span></p>
+              <dl>
+                {record.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+              </dl>
             </div>
           </div>
         </div>
       </section>
-      <FinalCTA />
-    </>
+
+      <section className="funding-section funding-tint" aria-labelledby="itc-conditions-title">
+        <div className="pd-wrap cs-split">
+          <h2 id="itc-conditions-title">Subject to award and compliance development</h2>
+          <div>
+            <p>The anticipated award remains subject to final federal requirements, agreement terms, and applicable compliance processes.</p>
+            <ul className="cs-chips">{conditions.map((condition) => <li key={condition}>{condition}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="funding-section funding-last">
+        <div className="pd-wrap">
+          <h2>Working on something for your Nation or your town?</h2>
+          <p>Tell us about it. The first conversation is free.</p>
+          <Link className="pd-button" href={primaryHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+    </div>
   );
 }

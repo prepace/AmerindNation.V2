@@ -54,5 +54,5 @@ export function AfterPlan() {
 }
 
 export function PlanContacts() {
-  return <aside className="sp-contacts" aria-label="Plan contacts"><div className="sp-container"><div><p className="sp-eyebrow">A conversation, on your terms.</p><h2>Talk with Amerind.</h2></div><div><h3>Fees and funding</h3><p>Jennifer Schlosberg, Founder and CEO</p><a href="mailto:jenni@amerindnation.com">jenni@amerindnation.com</a></div><div><h3>The work</h3><p>Pace Ellsworth, Chief Information Officer</p><a href="mailto:pace@amerindnation.com">pace@amerindnation.com</a></div><p className="sp-terms">All terms are confirmed in writing.</p></div></aside>;
+  return <aside className="sp-contacts" aria-label="Talk with Amerind"><div className="sp-container"><div><p className="sp-eyebrow">A conversation, on your terms.</p><h2>Talk with Amerind.</h2></div><div className="sp-contacts-action"><p>Tell us what your Nation is working on. The first conversation is free.</p><Link className="sp-button" href="/contact?for=government#booking">Book a conversation <span aria-hidden="true">→</span></Link></div><p className="sp-terms">All terms are confirmed in writing.</p></div></aside>;
 }

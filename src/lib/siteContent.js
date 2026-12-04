@@ -43,14 +43,6 @@ export const services = [
     clients: "Awardees with public funding obligations and long-term operating commitments.",
     useCase: "An organization has won or expects funding and needs delivery support through activation and post-award obligations.",
   },
-  {
-    title: "Sage Technology Layer",
-    summary:
-      "AI-enabled workflows for funding intelligence, document organization, project dashboards, compliance calendars, and delivery memory.",
-    outputs: "Workflow design, checklist logic, document automation concepts, dashboard scoping, knowledge capture.",
-    clients: "Organizations with recurring funding, documentation, or compliance workflows.",
-    useCase: "A team needs repeatable intake, eligibility, partner-packet, and reporting workflows without pretending every project starts from zero.",
-  },
 ];
 
 export const sectors = [
@@ -109,7 +101,7 @@ export const proofPoints = [
     metric: "53 partners",
     description:
       "A DOE-aligned application coalition demonstrating Amerind's ability to assemble regional implementation networks.",
-    href: "/portfolio",
+    href: "/partners",
   },
   {
     title: "EV Charging Funding Programs",
@@ -140,9 +132,9 @@ export const ecosystem = [
   },
   {
     name: "Sage",
-    role: "AI automation and workflow layer",
+    role: "Funding help for business owners",
     href: "/sage",
-    status: "In development",
+    status: "Active",
   },
   {
     name: "Prep",

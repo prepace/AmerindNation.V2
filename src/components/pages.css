@@ -1,0 +1,50 @@
+/* Case studies and About: masthead stats, editorial split, record sheets, team, initiatives */
+.cs-hero h1 { max-width: 20ch; font-size: clamp(2.35rem, 4.3vw, 3.7rem); letter-spacing: -.04em; }
+.cs-hero .funding-lede { margin-bottom: 0; }
+.cs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin-top: clamp(28px, 4vw, 44px); border-top: 1px solid rgba(231, 197, 137, .45); }
+.cs-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding-top: 16px; }
+.cs-stats dd { color: var(--pd-paper); font: 400 clamp(1.7rem, 2.9vw, 2.5rem)/1.05 var(--pd-serif); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.cs-stats dt { color: #c9d2c7; font-size: .84rem; line-height: 1.45; }
+
+.cs-split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px clamp(32px, 6vw, 90px); align-items: start; }
+.cs-split > div > p { max-width: 62ch; color: #485349; }
+.cs-split h2 + p { margin-top: 16px; }
+.cs-split .pd-text-link { margin-top: 14px; }
+.cs-record { transform: rotate(.5deg); }
+.cs-record .pd-sheet dl { margin-top: 0; border-top: 0; }
+.cs-record .pd-sheet dl > div { grid-template-columns: 7.4rem minmax(0, 1fr); }
+
+.cs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; list-style: none; }
+.cs-chips li { padding: 6px 13px; background: var(--pd-sheet); border: 1px solid var(--pd-rule); border-radius: 999px; color: #485349; font-size: .86rem; }
+
+/* About */
+.about-team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; list-style: none; }
+.about-team li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: center; padding: 22px; background: var(--pd-sheet); border: 1px solid #b5bcae; border-radius: 3px; }
+.about-team img { width: 132px; height: 132px; border-radius: 2px; object-fit: cover; background: var(--pd-stone); }
+.about-team h3 { font-size: 1.6rem; letter-spacing: -.02em; }
+.about-role { margin-top: 4px; color: #73551c; font: 600 .71rem/1.5 var(--pd-sans); letter-spacing: .1em; text-transform: uppercase; }
+.about-team li p:not(.about-role) { margin-top: 8px; color: #485349; font-size: .93rem; }
+.about-team a { display: inline-flex; align-items: center; min-height: 40px; margin-top: 4px; color: var(--pd-forest); font-size: .87rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--pd-ochre); text-underline-offset: .22em; }
+
+.about-initiatives { margin-top: 22px; list-style: none; border-top: 1px solid var(--pd-ink); }
+.about-initiatives li { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--pd-rule); }
+.about-initiatives .about-name { color: var(--pd-forest); font: 400 1.3rem/1.2 var(--pd-serif); }
+.about-initiatives a.about-name { text-decoration: underline; text-decoration-color: var(--pd-ochre); text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+.about-initiatives .about-what { color: #485349; font-size: .94rem; }
+.about-initiatives .about-status { color: var(--pd-muted); font-size: .8rem; white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .cs-split { grid-template-columns: 1fr; }
+  .cs-record { transform: none; }
+  .about-team { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 620px) {
+  .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; border-top: 0; }
+  .cs-stats > div { padding-block: 14px 4px; border-top: 1px solid rgba(231, 197, 137, .45); }
+  .cs-record .pd-sheet dl > div { grid-template-columns: 1fr; }
+  .about-team li { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .about-team img { width: 96px; height: 96px; }
+  .about-team h3 { font-size: 1.4rem; }
+  .about-initiatives li { grid-template-columns: minmax(0, 1fr) auto; }
+  .about-initiatives .about-what { grid-column: 1 / -1; grid-row: 2; }
+}

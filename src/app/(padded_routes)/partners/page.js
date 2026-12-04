@@ -1,8 +1,12 @@
-import { FinalCTA, PageHero, SectionHeader } from "@/components/Marketing";
+import Link from "next/link";
+import { primaryCta, primaryHref } from "@/lib/siteContent";
+import "@/components/funding/funding.css";
+import "./partners.css";
 
 export const metadata = {
   title: "Partners",
-  description: "Strategic partner categories for Amerind Nation infrastructure and funding work.",
+  description: "The agencies, Tribal organizations, technical networks, and specialists Amerind Nation works with, including the 53-partner Community Energy Connectors coalition.",
+  alternates: { canonical: "/partners" },
 };
 
 const premierPartners = [
@@ -315,147 +319,92 @@ const coalitionDirectory = [
   "Terra Azul Tech",
 ];
 
-function PartnerVisual({ partner, large = false }) {
-  const label = partner.ogTitle || partner.name;
-  const visual = partner.ogImage ? (
-    <div className={`${large ? "h-52" : "h-40"} overflow-hidden rounded-md border border-[#e1dacb] bg-[#f8f4ea]`}>
-      <img
-        src={partner.ogImage}
-        alt=""
-        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-        loading="lazy"
-      />
-    </div>
-  ) : (
-    <div className={`${large ? "min-h-52" : "min-h-40"} flex items-center rounded-md border border-[#d9c49a] bg-[#18352d] p-5 text-[#f8f4ea] transition duration-300 group-hover:bg-[#22473d]`}>
-      <span className={`${large ? "text-3xl" : "text-2xl"} font-semibold leading-tight`}>
-        {label}
-      </span>
-    </div>
-  );
+const coalition = coalitionDirectory.filter((name) => name !== "Amerind Nation");
 
-  if (!partner.url) {
-    return <div aria-label={label}>{visual}</div>;
-  }
+const groups = [
+  { id: "networks", title: "National and regional networks", labelKey: "type", partners: anchorPartners },
+  { id: "rcap", title: "RCAP regional partners", labelKey: "region", partners: rcapRegionalPartners },
+  { id: "specialists", title: "Specialists and community organizations", labelKey: "type", partners: researchedPartners },
+];
 
+function Visit({ partner }) {
+  if (!partner.url) return null;
   return (
-    <a
-      href={partner.url}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Visit ${partner.name}`}
-      className="group block focus:outline-none focus:ring-2 focus:ring-[#b87943] focus:ring-offset-4"
-    >
-      {visual}
+    <a className="partner-visit" href={partner.url} target="_blank" rel="noreferrer">
+      Visit site <span className="pd-visually-hidden">for {partner.name} (opens in a new tab)</span><span aria-hidden="true">↗</span>
     </a>
-  );
-}
-
-function PartnerCard({ partner, labelKey = "type", tone = "white", large = false }) {
-  return (
-    <article className={`h-full rounded-lg border ${large ? "border-[#d9c49a] p-7" : "border-[#e1dacb] p-6"} ${tone === "sand" ? "bg-[#fbf7ed]" : "bg-white"} shadow-sm`}>
-      <PartnerVisual partner={partner} large={large} />
-      <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-[#9b6b3e]">
-        {partner[labelKey]}
-      </p>
-      <h2 className={`${large ? "text-2xl" : "text-xl"} mt-3 font-semibold text-[#18352d]`}>
-        {partner.name}
-      </h2>
-      <p className="mt-3 text-sm leading-6 text-[#56645f]">{partner.note}</p>
-      {partner.url && (
-        <a href={partner.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex text-sm font-semibold text-[#8a572f] hover:text-[#18352d]">
-          Visit organization
-        </a>
-      )}
-    </article>
   );
 }
 
 export default function Partners() {
   return (
-    <>
-      <PageHero
-        eyebrow="Partners"
-        title="Strong projects need aligned owners, technical teams, funders, and delivery partners."
-        description="Amerind Nation coordinates with the parties that make infrastructure projects real: engineers, EPCs, utilities, public agencies, Tribal enterprises, nonprofits, vendors, and funding partners."
-      />
-      <section className="px-5 py-20 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Premier Partners"
-            title="Core relationships for Native infrastructure, public funding, and regional Tribal delivery."
-            description="These partners sit closest to Amerind's current proof points and near-term implementation work: Native-owned development capacity, Washington clean energy funding administration, and Northeast Oklahoma Tribal consortium leadership."
-          />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+    <div className="funding-page partners-page">
+      <section className="funding-hero">
+        <div className="pd-wrap funding-hero-inner funding-narrow">
+          <p className="pd-label">Partners</p>
+          <h1>We don’t do this alone.</h1>
+          <p className="funding-lede">Funding and building public infrastructure takes owners, agencies, engineers, and community organizations working in the same direction. These are the organizations Amerind Nation works with.</p>
+        </div>
+      </section>
+
+      <section className="funding-section" aria-labelledby="partners-closest-title">
+        <div className="pd-wrap">
+          <h2 id="partners-closest-title">Closest to our current work</h2>
+          <ul className="partner-features">
             {premierPartners.map((partner) => (
-              <PartnerCard key={partner.name} partner={partner} large />
+              <li key={partner.name}>
+                <p className="partner-kind">{partner.type}</p>
+                <h3>{partner.name}</h3>
+                <p>{partner.note}</p>
+                <Visit partner={partner} />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="bg-white px-5 py-20 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Partner Network"
-            title="Practical relationships for funding, implementation, and technical assistance."
-            description="The Community Energy Connectors materials identify a broad coalition spanning grant administration, rural infrastructure, energy engineering, clean energy policy, universities, technical specialists, utilities, community organizations, and technology providers."
-          />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {anchorPartners.map((partner) => (
-              <PartnerCard key={partner.name} partner={partner} />
-            ))}
+      <section className="funding-section funding-tint" aria-labelledby="partners-coalition-title">
+        <div className="pd-wrap">
+          <div className="partner-coalition-head">
+            <div>
+              <h2 id="partners-coalition-title">The Community Energy Connectors coalition</h2>
+              <p className="funding-lede">Our partner network came together through the Community Energy Connectors application, which brought organizations across regions and disciplines into one coalition.</p>
+            </div>
+            <p className="partner-count"><strong>{coalition.length}</strong><span>partner organizations</span></p>
           </div>
-        </div>
-      </section>
 
-      <section className="px-5 py-20 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="RCAP Regional Network"
-            title="Rural and Tribal infrastructure reach across the country."
-            description="RCAP's regional partners bring field capacity, trusted technical assistance, training, financing knowledge, and local implementation support for water, wastewater, solid waste, housing, and community infrastructure."
-          />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {rcapRegionalPartners.map((partner) => (
-              <PartnerCard key={partner.name} partner={partner} labelKey="region" tone="sand" />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white px-5 py-20 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Researched Partner Profiles"
-            title="Specialized capacity for applications, engineering, equity, EV charging, and delivery."
-            description="These entities represent useful partner categories for Amerind's work: grant strategy, energy engineering, clean transportation, interconnection, sustainability, technical assistance, and community-centered implementation."
-          />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {researchedPartners.map((partner) => (
-              <PartnerCard key={partner.name} partner={partner} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#fbf7ed] px-5 py-20 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Coalition Directory"
-            title="Community Energy Connectors entities identified in the signed materials."
-            description="This directory preserves the breadth of the coalition listed in the Community Energy Connectors documentation. It should be used as coalition-history context unless a current partner relationship is confirmed for a specific engagement."
-          />
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {coalitionDirectory.map((name) => (
-              <div key={name} className="rounded-md border border-[#e1dacb] bg-white px-4 py-3 text-sm font-semibold leading-5 text-[#18352d]">
-                {name}
+          {groups.map(({ id, title, labelKey, partners }) => (
+            <div className="partner-group" key={id}>
+              <h3 id={`partners-${id}`}>{title} <span className="partner-group-count">{partners.length}</span></h3>
+              <div className="funding-faq partner-list">
+                {partners.map((partner) => (
+                  <details key={partner.name}>
+                    <summary>
+                      <span className="partner-name">{partner.name}</span>
+                      <span className="partner-kind">{partner[labelKey]}</span>
+                    </summary>
+                    <p>{partner.note}</p>
+                    <Visit partner={partner} />
+                  </details>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
+
+          <details className="funding-extra partner-directory">
+            <summary>All {coalition.length} coalition partners</summary>
+            <ul>{coalition.map((name) => <li key={name}>{name}</li>)}</ul>
+          </details>
         </div>
       </section>
-      <FinalCTA text="Strategic partners can help convert funding opportunities into projects that are ready to design, contract, build, operate, and report." />
-    </>
+
+      <section className="funding-section funding-last">
+        <div className="pd-wrap">
+          <h2>Working on something we should build together?</h2>
+          <p>Tell us about the project. The first conversation is free.</p>
+          <Link className="pd-button" href={primaryHref}>{primaryCta} <span aria-hidden="true">→</span></Link>
+        </div>
+      </section>
+    </div>
   );
 }
