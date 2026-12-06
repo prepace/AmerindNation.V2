@@ -11,6 +11,7 @@ const formId = "4TBpPVM5zHB8YJ7ZxiL0";
 const formUrl = `https://api.leadconnectorhq.com/widget/form/${formId}`;
 const iframeId = `inline-${formId}`;
 const formHeight = 1200;
+const agreementPdfUrl = "/downloads/amerind-nation-nda.pdf";
 
 export default function AgreementRequest() {
   return (
@@ -24,6 +25,20 @@ export default function AgreementRequest() {
 
       <div className="pd-wrap funding-section">
         <div className="mx-auto max-w-2xl">
+          <details className="mb-6 rounded border border-[var(--pd-rule)] p-4">
+            <summary className="cursor-pointer font-semibold">Preview the blank agreement (PDF)</summary>
+            <p className="my-3">
+              <a className="pd-text-link" href={agreementPdfUrl} target="_blank" rel="noopener">
+                Open the PDF in a new tab
+              </a>
+            </p>
+            <iframe
+              title="Blank Amerind Nation confidentiality and non-circumvention agreement"
+              src={agreementPdfUrl}
+              loading="lazy"
+              className="block h-[min(70vh,48rem)] w-full rounded border-0"
+            />
+          </details>
           <iframe
             id={iframeId}
             title="Amerind Nation NDA Request Form"
