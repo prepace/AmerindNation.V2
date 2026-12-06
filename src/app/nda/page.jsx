@@ -1,6 +1,6 @@
 import Script from "next/script";
 import "@/components/funding/funding.css";
-import AgreementPreview from "./AgreementPreview";
+import AgreementPreview, { AgreementPreviewLink } from "./AgreementPreview";
 import { agreement } from "./agreement-text";
 import "./agreement-preview.css";
 
@@ -22,7 +22,10 @@ export default function AgreementRequest() {
       <section className="funding-hero booking-hero">
         <div className="pd-wrap funding-hero-inner funding-narrow">
           <h1>Request a confidentiality agreement</h1>
-          <p className="funding-lede">Complete the form below. We’ll email you a link to sign the confidentiality and non-circumvention agreement.</p>
+          <p className="funding-lede">
+            <AgreementPreviewLink pdfUrl={agreementPdfUrl} />, then complete the form below.
+            {" "}We’ll email you a link to sign the confidentiality and non-circumvention agreement.
+          </p>
         </div>
       </section>
 

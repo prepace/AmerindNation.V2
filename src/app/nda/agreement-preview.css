@@ -1,5 +1,7 @@
 .nda-preview-trigger {
-  margin-bottom: 1.25rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .16em;
 }
 
 html:has(.nda-preview[open]) {
