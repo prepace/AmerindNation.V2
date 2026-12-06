@@ -1,0 +1,129 @@
+.nda-preview-trigger {
+  margin-bottom: 1.25rem;
+}
+
+html:has(.nda-preview[open]) {
+  overflow: hidden;
+}
+
+.nda-preview {
+  position: fixed;
+  inset: 0;
+  width: min(96vw, 72rem);
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--pd-rule);
+  border-radius: .625rem;
+  background: var(--pd-sheet);
+  color: var(--pd-ink);
+}
+
+.nda-preview::backdrop {
+  background: rgb(9 23 17 / 80%);
+}
+
+.nda-preview-layout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.nda-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(.625rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 2rem) .625rem;
+  border-bottom: 1px solid var(--pd-rule);
+  background: var(--pd-paper);
+}
+
+.nda-preview-toolbar button {
+  min-height: 44px;
+  padding-inline: 1rem;
+  border: 1px solid var(--pd-rule);
+  border-radius: .25rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nda-preview-toolbar button:hover {
+  background: var(--pd-stone);
+}
+
+.nda-preview-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.nda-preview-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.nda-preview-text {
+  box-sizing: content-box;
+  max-width: 68ch;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  font: 1.0625rem/1.7 var(--pd-sans);
+  overflow-wrap: anywhere;
+}
+
+.nda-preview-text h2 {
+  margin-bottom: .75rem;
+  font: 700 clamp(1.55rem, 4.5vw, 2.45rem)/1.15 var(--pd-serif);
+  text-wrap: balance;
+}
+
+.nda-preview-text .nda-preview-roles {
+  color: var(--pd-muted);
+}
+
+.nda-preview-text h3 {
+  margin-block: 2rem .75rem;
+  border-bottom: 1px solid var(--pd-rule);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.nda-preview-text h4 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.nda-preview-text p,
+.nda-preview-clause {
+  margin-block: .65rem 1rem;
+}
+
+.nda-preview-fields {
+  padding: 0;
+  list-style: none;
+}
+
+.nda-preview-fields li {
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--pd-rule);
+}
+
+.nda-preview-signers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 40rem) {
+  .nda-preview {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+}

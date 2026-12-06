@@ -1,5 +1,8 @@
 import Script from "next/script";
 import "@/components/funding/funding.css";
+import AgreementPreview from "./AgreementPreview";
+import { agreement } from "./agreement-text";
+import "./agreement-preview.css";
 
 export const metadata = {
   title: "Request a Confidentiality Agreement",
@@ -25,20 +28,35 @@ export default function AgreementRequest() {
 
       <div className="pd-wrap funding-section">
         <div className="mx-auto max-w-2xl">
-          <details className="mb-6 rounded border border-[var(--pd-rule)] p-4">
-            <summary className="cursor-pointer font-semibold">Preview the blank agreement (PDF)</summary>
-            <p className="my-3">
-              <a className="pd-text-link" href={agreementPdfUrl} target="_blank" rel="noopener">
-                Open the PDF in a new tab
-              </a>
-            </p>
-            <iframe
-              title="Blank Amerind Nation confidentiality and non-circumvention agreement"
-              src={agreementPdfUrl}
-              loading="lazy"
-              className="block h-[min(70vh,48rem)] w-full rounded border-0"
-            />
-          </details>
+          <AgreementPreview pdfUrl={agreementPdfUrl} title={agreement.title}>
+            <p className="nda-preview-roles">{agreement.roles}</p>
+            <p>{agreement.introduction}</p>
+            <ul className="nda-preview-fields">
+              {agreement.recipientFields.map((label) => <li key={label}>{label}</li>)}
+            </ul>
+            <p>{agreement.parties}</p>
+
+            <h3>{agreement.termsHeading}</h3>
+            {agreement.sections.map(({ heading, paragraphs }) => (
+              <section key={heading} className="nda-preview-clause">
+                <h4>{heading}</h4>
+                {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </section>
+            ))}
+
+            <h3>{agreement.executionHeading}</h3>
+            <p>{agreement.executionText}</p>
+            <div className="nda-preview-signers">
+              {agreement.signers.map((signer) => (
+                <section key={signer}>
+                  <h4>{signer}</h4>
+                  <ul className="nda-preview-fields">
+                    {agreement.signatureFields.map((label) => <li key={label}>{label}</li>)}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </AgreementPreview>
           <iframe
             id={iframeId}
             title="Amerind Nation NDA Request Form"
